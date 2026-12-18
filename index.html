@@ -206,10 +206,14 @@
 
 <script>
   // ====== EDITE AQUI O ENDEREÇO DO SITE ======
-  const SITE = "https://www.seusite.com.br";
+  const SITE = ""; // coloque aqui o endereço do site, ex.: "https://www.exemplo.com.br"
 
-  document.querySelectorAll('.js-site').forEach(a => a.href = SITE);
-  document.querySelector('.js-site-label').textContent = SITE.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  if (SITE) {
+    document.querySelectorAll('.js-site').forEach(a => a.href = SITE);
+    document.querySelector('.js-site-label').textContent = SITE.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  } else {
+    document.querySelectorAll('.js-site').forEach(a => a.remove());
+  }
 
   document.getElementById('save').addEventListener('click', () => {
     const vcf = [
@@ -217,7 +221,7 @@
       'FN:Lotérica Rei da Sorte','ORG:Lotérica Rei da Sorte',
       'TEL;TYPE=WORK,VOICE:+553433334960',
       'ADR;TYPE=WORK:;;Rua Quintiliano Jardim, 12;Uberaba;MG;;Brasil',
-      'URL:' + SITE,
+      ...(SITE ? ['URL:' + SITE] : []),
       'X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/reidasorte.uberaba',
       'NOTE:Bolões, apostas e serviços CAIXA',
       'END:VCARD'
