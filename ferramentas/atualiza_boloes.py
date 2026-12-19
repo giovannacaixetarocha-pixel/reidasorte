@@ -55,7 +55,7 @@ for key, conc in concurso_por_mod.items():
     data = sorteios.get(conc, (None, None))[1]
     prev = old.get('concursos', {}).get(key, {})
     if data:
-        hora = '00:00' if key == 'virada' else '21:00'
+        hora = '11:00' if key == 'virada' else '21:00'  # Mega da Virada 2026: 01/01/2027 às 11h (site da CAIXA)
         iso = f'{data}T{hora}:00-03:00'
     elif prev.get('concurso') == conc:
         iso = prev['sorteio']
