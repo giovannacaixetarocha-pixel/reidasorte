@@ -1,9 +1,8 @@
 {
- "atualizado": "2026-12-19T17:51:32-03:00",
+ "atualizado": "2026-12-19T19:51:53-03:00",
  "ordem": [
   "virada",
   "lotofacil",
-  "quina",
   "mais",
   "dupla"
  ],
@@ -28,13 +27,6 @@
    "concurso": 3047,
    "sorteio": "2026-12-21T21:00:00-03:00",
    "premio": "R$ 670 Mil"
-  },
-  "quina": {
-   "nome": "Quina",
-   "cor": "#260085",
-   "concurso": 7191,
-   "sorteio": "2026-12-19T21:00:00-03:00",
-   "premio": "R$ 1,2 Milhão"
   },
   "lotofacil": {
    "nome": "Lotofácil",
@@ -217,24 +209,6 @@
    "valor": 10.12
   },
   {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 5,
-   "dezenas": "5",
-   "cotas": 2,
-   "restantes": 1,
-   "valor": 10.12
-  },
-  {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 5,
-   "dezenas": "5",
-   "cotas": 2,
-   "restantes": 1,
-   "valor": 10.12
-  },
-  {
    "mod": "mais",
    "nome": "Bolão +Milionária",
    "jogos": 4,
@@ -244,39 +218,12 @@
    "valor": 9.72
   },
   {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 2,
-   "dezenas": "6",
-   "cotas": 5,
-   "restantes": 3,
-   "valor": 9.72
-  },
-  {
    "mod": "lotofacil",
    "nome": "Bolão Lotofácil",
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 1,
-   "valor": 9.45
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 10,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 3,
-   "valor": 9.45
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 10,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 5,
+   "restantes": 2,
    "valor": 9.45
   },
   {
@@ -298,21 +245,12 @@
    "valor": 9.44
   },
   {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 5,
-   "dezenas": "5",
-   "cotas": 3,
-   "restantes": 2,
-   "valor": 6.75
-  },
-  {
    "mod": "dupla",
    "nome": "Bolão Dupla Sena",
    "jogos": 5,
    "dezenas": "6",
    "cotas": 4,
-   "restantes": 4,
+   "restantes": 3,
    "valor": 5.06
   },
   {
@@ -321,7 +259,7 @@
    "jogos": 10,
    "dezenas": "9",
    "cotas": 55,
-   "restantes": 29,
+   "restantes": 28,
    "valor": 123.7
   },
   {
