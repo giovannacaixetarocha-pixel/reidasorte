@@ -88,7 +88,7 @@
 <script>
 const WA='553433334960';
 // Vitrine da Rei da Sorte no Loterias CAIXA (só os bolões da Rei)
-const CAIXA_LOTERICA='caixa.html'; // redireciona para a página web da Rei no Loterias CAIXA (evita abrir o app)
+const CAIXA_LOTERICA='caixa.html?v=2'; // redireciona para a página web da Rei no Loterias CAIXA (evita abrir o app)
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const fmtData=iso=>{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})};
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
@@ -126,7 +126,7 @@ function render(){
       const aPartir=b.valores.size>1;
       const msg=`Olá! Quero cota do bolão ${c.nome} (${jogos})${aPartir?'':`, cota de ${brl(b.valor)}`}.`;
       const badge=b.restantes<=3?'<span class="badge hot">Últimas cotas</span>':`<span class="badge">${b.restantes} cotas disponíveis</span>`;
-      return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'?d='+encodeURIComponent('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor)+'.'))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
+      return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&d='+encodeURIComponent('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor)+'.'))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
     return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.premio?`<div class="premio"><small>Prêmio estimado</small><b>${esc(c.premio)}</b></div>`:''}</header>${itens}</section>`;
   }).join('');
   document.getElementById('list').innerHTML=html||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.</p>`;

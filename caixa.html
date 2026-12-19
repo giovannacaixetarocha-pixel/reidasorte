@@ -25,7 +25,8 @@
 <script>
   // Página web da Rei no Loterias CAIXA. O redirecionamento por script (sem toque)
   // faz o celular abrir no navegador em vez de tentar o app da CAIXA.
-  const URL_CAIXA = 'https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
+  // Sem o "www": o iPhone só manda para o app os links do endereço com www.
+  const URL_CAIXA = 'https://loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
   const q = new URLSearchParams(location.search);
   if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
   document.getElementById('go').href = URL_CAIXA;
