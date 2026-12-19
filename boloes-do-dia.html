@@ -46,6 +46,18 @@
   .chip[data-mod="todas"].on{color:var(--navy)}
   .empty{margin:30px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
   .empty a{color:var(--gold-2)}
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+  .sheet-bg.on{display:flex}
+  .sheet{width:100%;max-width:520px;background:#0f2a5c;border-top:3px solid var(--gold);border-radius:22px 22px 0 0;padding:20px 18px 26px;animation:up .2s ease-out}
+  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .sheet h3{font-size:17px;font-weight:800}
+  .sheet .sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .sheet .opt{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:700;font-size:15.5px}
+  .sheet .opt small{display:block;font-weight:500;font-size:12.5px;opacity:.85;margin-top:2px}
+  .sheet .opt.w{background:#25d366}
+  .sheet .opt.c{background:#005ca9}
+  .sheet .opt i{font-style:normal;font-size:22px}
+  .sheet .close{display:block;width:100%;margin-top:14px;background:transparent;border:0;color:var(--muted);font:600 14px Inter,sans-serif;padding:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -57,13 +69,21 @@
     <p id="stamp">Carregando bolões…</p>
   </div>
   <nav class="chips" id="chips" aria-label="Filtrar por modalidade"></nav>
-  <div class="how"><b>Como comprar:</b> peça sua cota no balcão, toque em <b>Quero</b> para pedir pelo WhatsApp, ou compre online no app Loterias CAIXA.</div>
+  <div class="how"><b>Como comprar:</b> peça sua cota no balcão, toque em <b>Quero</b> e escolha comprar pelo WhatsApp ou online no Loterias CAIXA.</div>
   <div id="list"></div>
   <a class="online" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa" target="_blank" rel="noopener">Comprar online no Loterias CAIXA</a>
   <p class="note">Cotas sujeitas à disponibilidade: podem esgotar a qualquer momento. Valor da cota já inclui a tarifa de serviço. Bolões fecham 15 minutos antes do sorteio.<br>Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
 </main>
+<div class="sheet-bg" id="sheet" role="dialog" aria-modal="true"><div class="sheet">
+  <h3 id="sh-t"></h3><p class="sub" id="sh-s"></p>
+  <a class="opt w" id="sh-w" target="_blank" rel="noopener"><i>💬</i><span>Comprar pelo WhatsApp<small>Reservamos sua cota com a lotérica</small></span></a>
+  <a class="opt c" id="sh-c" target="_blank" rel="noopener"><i>📲</i><span>Comprar no Loterias CAIXA<small>Pague online no site oficial da CAIXA</small></span></a>
+  <button class="close" id="sh-x">Cancelar</button>
+</div></div>
 <script>
 const WA='553433334960';
+// Página da Rei da Sorte no Loterias CAIXA (troque pelo endereço da lotérica quando tivermos)
+const CAIXA_LOTERICA='https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa';
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const fmtData=iso=>{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})};
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
@@ -101,11 +121,18 @@ function render(){
       const aPartir=b.valores.size>1;
       const msg=`Olá! Quero cota do bolão ${c.nome} (${jogos})${aPartir?'':`, cota de ${brl(b.valor)}`}.`;
       const badge=b.restantes<=3?'<span class="badge hot">Últimas cotas</span>':`<span class="badge">${b.restantes} cotas disponíveis</span>`;
-      return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Quero</a></div></article>`}).join('');
+      return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(b.caixa||CAIXA_LOTERICA)}">Quero</a></div></article>`}).join('');
     return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.extra?`<p class="extra">${esc(c.extra)}</p>`:''}</header>${itens}</section>`;
   }).join('');
   document.getElementById('list').innerHTML=html||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.</p>`;
 }
+document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.preventDefault();
+  document.getElementById('sh-t').textContent=a.dataset.t;document.getElementById('sh-s').textContent=a.dataset.s;
+  document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-c').href=a.dataset.c;
+  document.getElementById('sheet').classList.add('on')});
+const fecha=()=>document.getElementById('sheet').classList.remove('on');
+document.getElementById('sh-x').onclick=fecha;
+document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.opt'))fecha()});
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filtro=b.dataset.mod;history.replaceState(null,'','#'+filtro);render();window.scrollTo({top:document.getElementById('chips').offsetTop,behavior:'smooth'})});
 fetch('boloes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
   const a=new Date(d.atualizado);
