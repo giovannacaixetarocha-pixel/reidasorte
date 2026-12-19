@@ -100,6 +100,8 @@
     cursor:pointer;box-shadow:0 10px 24px rgba(224,160,32,.35);transition:transform .15s;
     font-family:inherit;
   }
+  a.save{text-decoration:none}
+  .save-top{margin-top:18px}
   .save:hover{transform:translateY(-2px)}
   .save svg{width:20px;height:20px}
   .share{
@@ -139,6 +141,11 @@
     <p class="role">Lotérica CAIXA · Uberaba-MG</p>
     <p class="bio">Bolões, apostas, pagamentos e serviços CAIXA.<br>Faça sua fezinha com quem é rei no assunto! 👑🍀</p>
   </section>
+
+  <a class="save save-top" id="save" href="rei-da-sorte.vcf" download="Rei-da-Sorte.vcf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    Salvar contato
+  </a>
 
   <nav class="quick" aria-label="Atalhos">
     <a href="https://wa.me/553433334960?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Rei%20da%20Sorte." target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -190,10 +197,6 @@
     </a>
   </section>
 
-  <button class="save" id="save">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-    Salvar contato
-  </button>
   <button class="share" id="share">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
     Compartilhar
@@ -215,22 +218,6 @@
     document.querySelectorAll('.js-site').forEach(a => a.remove());
   }
 
-  document.getElementById('save').addEventListener('click', () => {
-    const vcf = [
-      'BEGIN:VCARD','VERSION:3.0',
-      'FN:Lotérica Rei da Sorte','ORG:Lotérica Rei da Sorte',
-      'TEL;TYPE=WORK,VOICE:+553433334960',
-      'ADR;TYPE=WORK:;;Rua Quintiliano Jardim, 12;Uberaba;MG;;Brasil',
-      ...(SITE ? ['URL:' + SITE] : []),
-      'X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/reidasorte.uberaba',
-      'NOTE:Bolões, apostas e serviços CAIXA',
-      'END:VCARD'
-    ].join('\r\n');
-    const blob = new Blob([vcf], {type:'text/vcard;charset=utf-8'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'Rei-da-Sorte.vcf';
-    document.body.appendChild(a); a.click(); a.remove();
-  });
 
   document.getElementById('share').addEventListener('click', async () => {
     const data = {title:'Lotérica Rei da Sorte', text:'Bolões e apostas na Lotérica Rei da Sorte, Uberaba-MG', url:location.href};
