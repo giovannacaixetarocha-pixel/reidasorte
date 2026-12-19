@@ -13,31 +13,35 @@
    "cor": "#209869",
    "concurso": 3100,
    "sorteio": "2027-01-01T11:00:00-03:00",
-   "extra": "Prêmio estimado: mais de R$ 1 bilhão"
+   "premio": "R$ 1 Bilhão"
   },
   "mais": {
    "nome": "+Milionária",
    "cor": "#1D3F8F",
    "concurso": 418,
-   "sorteio": "2026-12-23T21:00:00-03:00"
+   "sorteio": "2026-12-23T21:00:00-03:00",
+   "premio": "R$ 129 Milhões"
   },
   "dupla": {
    "nome": "Dupla Sena",
    "cor": "#A61324",
    "concurso": 3047,
-   "sorteio": "2026-12-21T21:00:00-03:00"
+   "sorteio": "2026-12-21T21:00:00-03:00",
+   "premio": "R$ 670 Mil"
   },
   "quina": {
    "nome": "Quina",
    "cor": "#260085",
    "concurso": 7191,
-   "sorteio": "2026-12-19T21:00:00-03:00"
+   "sorteio": "2026-12-19T21:00:00-03:00",
+   "premio": "R$ 1,2 Milhão"
   },
   "lotofacil": {
    "nome": "Lotofácil",
    "cor": "#930089",
    "concurso": 3859,
-   "sorteio": "2026-12-19T21:00:00-03:00"
+   "sorteio": "2026-12-19T21:00:00-03:00",
+   "premio": "R$ 2 Milhões"
   }
  },
  "boloes": [

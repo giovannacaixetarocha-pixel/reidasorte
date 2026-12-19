@@ -2,7 +2,8 @@
 
 Uso: python3 -I ferramentas/atualiza_boloes.py extracao.json boloes.json
 extracao.json = {"lista": ["<texto de cada article.lb-row.lb-venda>", ...],
-                 "concursos": ["Mega-Sena\\nConcurso 3100 · sorteio 01/01/2027", ...]}
+                 "concursos": ["Mega-Sena\\nConcurso 3100 · sorteio 01/01/2027", ...],
+                 "premios": [["3100", "1 Bilhão"], ...]}  (opcional)
 """
 import sys, json, re
 from datetime import datetime, timezone, timedelta
@@ -20,9 +21,12 @@ MAP = [  # (palavra no nome do bolão / modalidade, chave, nome, cor)
  ('Super Sete','supersete','Super Sete','#A8CF45'),
 ]
 ORDEM = ['mega','virada','lotofacil','quina','mais','dds','dupla','timemania','loteca','supersete']
-EXTRA = {'virada':'Prêmio estimado: mais de R$ 1 bilhão'}
+# prêmios: lista [[concurso, "2 Milhões"], ...] lida na home do Loterias CAIXA
+PREMIOS = {}
 src, out = sys.argv[1], sys.argv[2]
 d = json.load(open(src, encoding='utf-8'))
+for conc_p, val in d.get('premios', []):
+    PREMIOS[int(conc_p)] = 'R$ ' + val.strip()
 old = {}
 try: old = json.load(open(out, encoding='utf-8'))
 except Exception: pass
@@ -62,7 +66,8 @@ for key, conc in concurso_por_mod.items():
     else:
         print('SEM DATA para', key, conc); continue
     conc_out[key] = {'nome':nome,'cor':cor,'concurso':conc,'sorteio':iso}
-    if key in EXTRA: conc_out[key]['extra'] = EXTRA[key]
+    if conc in PREMIOS: conc_out[key]['premio'] = PREMIOS[conc]
+    elif prev.get('concurso') == conc and prev.get('premio'): conc_out[key]['premio'] = prev['premio']
 res = {'atualizado': datetime.now(BR).isoformat(timespec='seconds'),
        'ordem': [k for k in ORDEM if k in conc_out], 'concursos': conc_out,
        'boloes': [b for b in boloes if b['mod'] in conc_out]}

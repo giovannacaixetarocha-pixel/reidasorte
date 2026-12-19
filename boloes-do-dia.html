@@ -24,7 +24,10 @@
   .mod header{background:var(--mc);padding:14px 16px}
   .mod h2{font-size:19px;font-weight:800}
   .mod header p{font-size:13px;opacity:.92;margin-top:3px}
-  .mod header p.extra{font-weight:700;color:#fff3c4;opacity:1}
+  .mod header{position:relative}
+  .premio{margin-top:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;display:inline-block}
+  .premio small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff3c4}
+  .premio b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:#ffd24a;text-shadow:0 2px 10px rgba(0,0,0,.35)}
   .item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid rgba(255,255,255,.08)}
   .item:first-of-type{border-top:0}
   .info{flex:1;min-width:0}
@@ -122,7 +125,7 @@ function render(){
       const msg=`Olá! Quero cota do bolão ${c.nome} (${jogos})${aPartir?'':`, cota de ${brl(b.valor)}`}.`;
       const badge=b.restantes<=3?'<span class="badge hot">Últimas cotas</span>':`<span class="badge">${b.restantes} cotas disponíveis</span>`;
       return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(b.caixa||CAIXA_LOTERICA)}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
-    return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.extra?`<p class="extra">${esc(c.extra)}</p>`:''}</header>${itens}</section>`;
+    return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.premio?`<div class="premio"><small>Prêmio estimado</small><b>${esc(c.premio)}</b></div>`:''}</header>${itens}</section>`;
   }).join('');
   document.getElementById('list').innerHTML=html||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.</p>`;
 }
