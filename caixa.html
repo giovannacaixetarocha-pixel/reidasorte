@@ -25,7 +25,7 @@
     <div id="cj" style="font-size:15px;font-weight:600;margin-top:2px"></div>
     <div id="cv" style="font-size:24px;font-weight:900;margin-top:6px;color:#b07800"></div>
   </div>
-  <a id="go" href="#">Ir para o Loterias CAIXA</a>
+  <p id="cnt" style="margin-top:16px;font-weight:700;color:#fff">Abrindo a CAIXA em <span id="n">5</span>…</p>
   <a class="sec" href="boloes-do-dia.html">‹ Voltar aos bolões</a>
 </div>
 <script>
@@ -34,7 +34,11 @@
   // Sem o "www": o iPhone só manda para o app os links do endereço com www.
   const URL_CAIXA = 'https://loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
   const q = new URLSearchParams(location.search);
-  document.getElementById('go').href = URL_CAIXA;
+  // Sem botão: um toque num link da CAIXA faz o iPhone abrir o app (que dá erro).
+  // O redirecionamento automático, sem toque, mantém no navegador.
+  let n = q.get('m') ? 5 : 1;
+  document.getElementById('n').textContent = n;
+  const tick = setInterval(() => { n--; document.getElementById('n').textContent = Math.max(n,0); if (n <= 0) { clearInterval(tick); location.replace(URL_CAIXA); } }, 1000);
   if (q.get('m')) {
     document.querySelector('h1').textContent = 'Anote o seu bolão';
     document.getElementById('dica').textContent = 'A CAIXA abre a vitrine da Rei da Sorte. Toque na modalidade e adicione a cota com estes dados:';
@@ -42,10 +46,8 @@
     document.getElementById('cm').textContent = q.get('m');
     document.getElementById('cj').textContent = q.get('j') || '';
     document.getElementById('cv').textContent = q.get('v') ? 'Cota de ' + q.get('v') : '';
-    setTimeout(() => location.replace(URL_CAIXA), 6000);
   } else {
     if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
-    setTimeout(() => location.replace(URL_CAIXA), q.get('d') ? 1800 : 400);
   }
 </script>
 </body>
