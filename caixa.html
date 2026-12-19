@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Abrindo o Loterias CAIXA…</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;background:#0d2350;color:#fff;text-align:center;padding:24px;box-sizing:border-box}
+  .box{max-width:360px}
+  h1{font-size:20px;margin:12px 0 6px}
+  p{color:#b9c7d9;font-size:14.5px;line-height:1.5}
+  a{display:block;margin-top:16px;background:#005ca9;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px}
+  a.sec{background:transparent;border:1px solid rgba(255,255,255,.3);font-weight:600}
+</style>
+</head>
+<body>
+<div class="box">
+  <div style="font-size:36px">👑</div>
+  <h1>Abrindo os bolões da Rei da Sorte no Loterias CAIXA…</h1>
+  <p id="dica"></p>
+  <a id="go" href="#">Abrir no navegador</a>
+  <a class="sec" href="boloes-do-dia.html">‹ Voltar aos bolões</a>
+</div>
+<script>
+  // Página web da Rei no Loterias CAIXA. O redirecionamento por script (sem toque)
+  // faz o celular abrir no navegador em vez de tentar o app da CAIXA.
+  const URL_CAIXA = 'https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
+  const q = new URLSearchParams(location.search);
+  if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
+  document.getElementById('go').href = URL_CAIXA;
+  setTimeout(() => location.replace(URL_CAIXA), q.get('d') ? 1800 : 400);
+</script>
+</body>
+</html>
