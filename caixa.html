@@ -19,7 +19,13 @@
   <div style="font-size:36px">👑</div>
   <h1>Abrindo os bolões da Rei da Sorte no Loterias CAIXA…</h1>
   <p id="dica"></p>
-  <a id="go" href="#">Abrir no navegador</a>
+  <div id="card" style="display:none;margin:14px 0;background:#fff;color:#0d2350;border-radius:14px;padding:14px;border:3px solid #e0a020">
+    <div style="font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#7a5a10">Procure este bolão na CAIXA</div>
+    <div id="cm" style="font-size:19px;font-weight:900;margin-top:4px"></div>
+    <div id="cj" style="font-size:15px;font-weight:600;margin-top:2px"></div>
+    <div id="cv" style="font-size:24px;font-weight:900;margin-top:6px;color:#b07800"></div>
+  </div>
+  <a id="go" href="#">Ir para o Loterias CAIXA</a>
   <a class="sec" href="boloes-do-dia.html">‹ Voltar aos bolões</a>
 </div>
 <script>
@@ -28,9 +34,19 @@
   // Sem o "www": o iPhone só manda para o app os links do endereço com www.
   const URL_CAIXA = 'https://loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
   const q = new URLSearchParams(location.search);
-  if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
   document.getElementById('go').href = URL_CAIXA;
-  setTimeout(() => location.replace(URL_CAIXA), q.get('d') ? 1800 : 400);
+  if (q.get('m')) {
+    document.querySelector('h1').textContent = 'Anote o seu bolão';
+    document.getElementById('dica').textContent = 'A CAIXA abre a vitrine da Rei da Sorte. Toque na modalidade e adicione a cota com estes dados:';
+    document.getElementById('card').style.display = 'block';
+    document.getElementById('cm').textContent = q.get('m');
+    document.getElementById('cj').textContent = q.get('j') || '';
+    document.getElementById('cv').textContent = q.get('v') ? 'Cota de ' + q.get('v') : '';
+    setTimeout(() => location.replace(URL_CAIXA), 6000);
+  } else {
+    if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
+    setTimeout(() => location.replace(URL_CAIXA), q.get('d') ? 1800 : 400);
+  }
 </script>
 </body>
 </html>
