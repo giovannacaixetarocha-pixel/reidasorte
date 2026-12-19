@@ -26,6 +26,8 @@
     <div id="cv" style="font-size:24px;font-weight:900;margin-top:6px;color:#b07800"></div>
   </div>
   <p id="cnt" style="margin-top:16px;font-weight:700;color:#fff">Abrindo a CAIXA em <span id="n">5</span>…</p>
+  <p style="font-size:12.5px;margin-top:18px">Se abrir o app da CAIXA com erro, copie o endereço e cole no Safari ou Chrome:</p>
+  <button id="cp" style="width:100%;padding:12px;border-radius:12px;border:1px dashed #f3c44a;background:transparent;color:#f3c44a;font:700 13px Inter,sans-serif">Copiar endereço da CAIXA</button>
   <a class="sec" href="boloes-do-dia.html">‹ Voltar aos bolões</a>
 </div>
 <script>
@@ -33,12 +35,8 @@
   // faz o celular abrir no navegador em vez de tentar o app da CAIXA.
   // Sem o "www": o iPhone só manda para o app os links do endereço com www.
   const URL_CAIXA = 'https://loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
+  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(URL_CAIXA);document.getElementById('cp').textContent='Endereço copiado! Cole no Safari ou Chrome';}catch(e){prompt('Copie o endereço:',URL_CAIXA)}};
   const q = new URLSearchParams(location.search);
-  // Sem botão: um toque num link da CAIXA faz o iPhone abrir o app (que dá erro).
-  // O redirecionamento automático, sem toque, mantém no navegador.
-  let n = q.get('m') ? 5 : 1;
-  document.getElementById('n').textContent = n;
-  const tick = setInterval(() => { n--; document.getElementById('n').textContent = Math.max(n,0); if (n <= 0) { clearInterval(tick); location.replace(URL_CAIXA); } }, 1000);
   if (q.get('m')) {
     document.querySelector('h1').textContent = 'Anote o seu bolão';
     document.getElementById('dica').textContent = 'A CAIXA abre a vitrine da Rei da Sorte. Toque na modalidade e adicione a cota com estes dados:';
@@ -49,6 +47,22 @@
   } else {
     if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
   }
+  // Sem botão: um toque num link da CAIXA faz o iPhone abrir o app (que dá erro).
+  // O redirecionamento automático, sem toque, mantém no navegador.
+  // Dentro do navegador do Instagram/Facebook, qualquer link da CAIXA vira o app.
+  // Então primeiro saímos para o navegador do celular (Safari ou Chrome) com esta mesma página.
+  const ua = navigator.userAgent;
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp/i.test(ua);
+  if (inApp && !q.get('ext')) {
+    const self = location.href + (location.search ? '&' : '?') + 'ext=1';
+    if (/iPhone|iPad|iPod/i.test(ua)) location.href = 'x-safari-' + self;
+    else if (/Android/i.test(ua)) location.href = 'intent://' + self.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(URL_CAIXA) + ';end';
+    document.getElementById('cnt').innerHTML = 'Se não abrir sozinho: toque nos <b>⋯</b> no canto da tela e escolha <b>Abrir no navegador</b>.';
+    throw new Error('abrindo no navegador externo');
+  }
+  let n = q.get('m') ? 5 : 1;
+  document.getElementById('n').textContent = n;
+  const tick = setInterval(() => { n--; document.getElementById('n').textContent = Math.max(n,0); if (n <= 0) { clearInterval(tick); location.replace(URL_CAIXA); } }, 1000);
 </script>
 </body>
 </html>
