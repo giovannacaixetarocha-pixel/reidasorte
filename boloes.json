@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T21:52:08-03:00",
+ "atualizado": "2026-12-20T07:52:03-03:00",
  "ordem": [
   "virada",
   "mais",
@@ -206,7 +206,7 @@
    "jogos": 4,
    "dezenas": "6+3",
    "cotas": 10,
-   "restantes": 10,
+   "restantes": 9,
    "valor": 9.72
   },
   {
@@ -242,7 +242,7 @@
    "jogos": 10,
    "dezenas": "9",
    "cotas": 55,
-   "restantes": 27,
+   "restantes": 26,
    "valor": 123.7
   },
   {
