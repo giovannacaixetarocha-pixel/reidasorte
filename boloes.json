@@ -1,8 +1,7 @@
 {
- "atualizado": "2026-12-19T19:51:53-03:00",
+ "atualizado": "2026-12-19T21:52:08-03:00",
  "ordem": [
   "virada",
-  "lotofacil",
   "mais",
   "dupla"
  ],
@@ -27,13 +26,6 @@
    "concurso": 3047,
    "sorteio": "2026-12-21T21:00:00-03:00",
    "premio": "R$ 670 Mil"
-  },
-  "lotofacil": {
-   "nome": "Lotofácil",
-   "cor": "#930089",
-   "concurso": 3859,
-   "sorteio": "2026-12-19T21:00:00-03:00",
-   "premio": "R$ 2 Milhões"
   }
  },
  "boloes": [
@@ -196,7 +188,7 @@
    "jogos": 10,
    "dezenas": "6+2",
    "cotas": 8,
-   "restantes": 7,
+   "restantes": 6,
    "valor": 10.12
   },
   {
@@ -216,15 +208,6 @@
    "cotas": 10,
    "restantes": 10,
    "valor": 9.72
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 10,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 2,
-   "valor": 9.45
   },
   {
    "mod": "mais",
@@ -259,7 +242,7 @@
    "jogos": 10,
    "dezenas": "9",
    "cotas": 55,
-   "restantes": 28,
+   "restantes": 27,
    "valor": 123.7
   },
   {
