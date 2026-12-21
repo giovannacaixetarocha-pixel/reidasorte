@@ -102,11 +102,11 @@
 <script>
 const WA='553433334960';
 // Modo anúncio (link com ?anuncio): usado no anúncio pago do Instagram/Facebook.
-// A Meta não aceita destino que leve a jogo online sem autorização, então aqui
-// some tudo do Loterias CAIXA e o "Quero" só oferece o WhatsApp.
+// Esconde o Voltar e o botão grande do Loterias CAIXA; o "Quero" dos bolões avulsos
+// oferece WhatsApp ou Loterias CAIXA (decisão dela em 21/12, ciente do risco na Meta).
 const ANUNCIO=new URLSearchParams(location.search).has('anuncio');
 if(ANUNCIO){
-  document.getElementById('how').innerHTML='<b>Como comprar:</b> escolha seu bolão, toque em <b>Quero</b> e fale com a gente pelo <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h). Ou venha ao balcão: Rua Quintiliano Jardim, 12, Centro, Uberaba.';
+  document.getElementById('how').innerHTML='<b>Como comprar:</b> escolha seu bolão, toque em <b>Quero</b> e escolha: <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h) ou <b>Loterias CAIXA</b> (online, 24 horas). Combos só pelo WhatsApp ou no balcão: Rua Quintiliano Jardim, 12, Centro, Uberaba.';
   document.getElementById('online').remove();
   document.getElementById('back').remove();
 }
@@ -221,7 +221,7 @@ function render(){
 }
 document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.preventDefault();
   document.getElementById('sh-t').textContent=a.dataset.t;document.getElementById('sh-s').textContent=a.dataset.s;
-  document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-h').textContent=a.dataset.h;document.getElementById('sh-wh').textContent=statusWA();document.getElementById('sh-c').href=a.dataset.c;document.getElementById('sh-c').style.display=(a.dataset.c&&!ANUNCIO)?'':'none';
+  document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-h').textContent=a.dataset.h;document.getElementById('sh-wh').textContent=statusWA();document.getElementById('sh-c').href=a.dataset.c;document.getElementById('sh-c').style.display=a.dataset.c?'':'none';
   document.getElementById('sheet').classList.add('on')});
 function statusWA(){
   const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
