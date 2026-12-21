@@ -47,6 +47,19 @@
   .chip{flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 13.5px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .chip.on{background:var(--c,#f3c44a);border-color:var(--c,#f3c44a);color:#fff}
   .chip[data-mod="todas"].on{color:var(--navy)}
+  .chip[data-mod="combo"]{border-color:#f3c44a;color:#f3c44a}
+  .chip[data-mod="combo"].on{background:linear-gradient(135deg,#f3c44a,#e0a020);color:var(--navy)}
+  .mod.combos header{background:linear-gradient(135deg,#f3c44a,#c98a10);color:var(--navy)}
+  .mod.combos header p{opacity:1}
+  .item.cb{flex-direction:column;align-items:stretch;gap:10px}
+  .item.cb .buy{flex-direction:row;align-items:center;justify-content:space-between}
+  .item.cb .price{text-align:left}
+  .parts{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .parts li{display:flex;align-items:center;gap:8px;font-size:13.5px;background:rgba(255,255,255,.05);border-radius:10px;padding:7px 10px}
+  .parts li i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pc)}
+  .parts li span{flex:1;min-width:0}
+  .parts li em{font-style:normal;font-weight:700;color:var(--muted);white-space:nowrap}
+  .tagc{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(243,196,74,.18);color:var(--gold-2);border-radius:999px;padding:3px 9px}
   .empty{margin:30px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
   .empty a{color:var(--gold-2)}
   .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
@@ -104,13 +117,77 @@ function quando(c){
   const h=fmtHora(c.sorteio);
   return (dia===hoje?'sorteio hoje, '+fmtData(c.sorteio):'sorteio '+fmtData(c.sorteio))+(h!=='00:00'?', às '+h.replace(':00','h'):'');
 }
+// ===== Combos =====
+// Montados na hora a partir do boloes.json (sobrevivem às atualizações de 2 em 2h).
+// Em cada item entra o bolão com MAIS cotas sobrando (o mais encalhado).
+// Se algum item esgotar ou fechar, o combo some sozinho. Preço = soma das cotas (sem desconto).
+const COMBOS=[
+ {tag:'Combo do dia', nome:'Sorteios do dia + Virada', desc:'1 cota de cada sorteio do dia e 1 cota da Mega da Virada', itens:['hoje',{mod:'virada',dz:'7'}]},
+ {tag:'Combo do dia', nome:'Virada 9 dezenas + jogos do dia', desc:'A Virada com 9 números e mais todos os sorteios do dia', itens:[{mod:'virada',dz:'9'},'hoje']},
+ {tag:'Dupla chance', nome:'Dupla Chance na Virada', desc:'2 bolões diferentes da Mega da Virada: 7 e 8 números', itens:[{mod:'virada',dz:'7'},{mod:'virada',dz:'8'}]},
+ {tag:'Tripla chance', nome:'Tripla Chance na Virada · 7, 8 e 9 dezenas', desc:'3 bolões diferentes da Mega da Virada, um de cada tamanho', itens:[{mod:'virada',dz:'7'},{mod:'virada',dz:'8'},{mod:'virada',dz:'9'}]},
+ {tag:'Premium', nome:'Virada Premium · 8, 9 e 10 dezenas', desc:'Os maiores jogos da Mega da Virada num combo só', itens:[{mod:'virada',dz:'8'},{mod:'virada',dz:'9'},{mod:'virada',dz:'10'}]},
+ {tag:'Combo do dia', nome:'Todos os sorteios do dia', desc:'1 cota de cada modalidade que sorteia no dia', itens:['hoje'], min:2},
+];
+const diaSP=iso=>new Date(iso).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
+function gruposDe(m){
+  const g={};
+  DATA.boloes.filter(b=>b.mod===m&&b.restantes>0).forEach(b=>{
+    const k=[b.jogos,b.dezenas,b.valor].join('|');
+    (g[k]||(g[k]={mod:m,jogos:b.jogos,dezenas:String(b.dezenas),valor:b.valor,cotas:b.cotas,restantes:0,total:0})).restantes+=b.restantes;
+    g[k].total+=b.cotas;});
+  return Object.values(g);
+}
+// o mais encalhado: mais cotas sobrando; empate -> maior % sem vender; depois o mais barato
+const encalhado=(a,b)=>b.restantes-a.restantes||(b.restantes/b.total)-(a.restantes/a.total)||a.valor-b.valor;
+function diaDosSorteios(mods){
+  const datas=mods.filter(m=>m!=='virada').map(m=>DATA.concursos[m].sorteio).sort();
+  return datas.length?diaSP(datas[0]):null;
+}
+function montaCombos(mods){
+  const dia=diaDosSorteios(mods), hojeSP=diaSP(new Date().toISOString());
+  const doDia=dia?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
+  const rotDia=dia&&dia!==hojeSP?'de '+dia.slice(0,5):'do dia';
+  const out=[];
+  COMBOS.forEach(cb=>{
+    const partes=[], usados=new Set(); let ok=true, nHoje=0;
+    cb.itens.forEach(it=>{
+      const specs=it==='hoje'?doDia.map(m=>({mod:m})):[it];
+      if(it==='hoje'){nHoje=specs.length; if(!specs.length) ok=false;}
+      specs.forEach(sp=>{
+        if(!mods.includes(sp.mod)){ok=false;return}
+        const c=gruposDe(sp.mod).filter(g=>(!sp.dz||g.dezenas===sp.dz)&&!usados.has(g.mod+g.jogos+g.dezenas+g.valor)).sort(encalhado)[0];
+        if(!c){ok=false;return}
+        usados.add(c.mod+c.jogos+c.dezenas+c.valor); partes.push(c);});
+    });
+    if(!ok||(cb.min&&nHoje<cb.min)) return;
+    const troca=t=>t.replace(/do dia/g,rotDia);
+    out.push({...cb,nome:troca(cb.nome),desc:troca(cb.desc),partes,
+      valor:partes.reduce((s,p)=>s+p.valor,0),restantes:Math.min(...partes.map(p=>p.restantes))});
+  });
+  const vistos=new Set();  // remove combos repetidos (mesmos bolões)
+  return out.filter(c=>{const k=c.partes.map(p=>p.mod+p.jogos+p.dezenas+p.valor).sort().join();if(vistos.has(k))return false;vistos.add(k);return true});
+}
+const descJogos=b=>{const dz=String(b.dezenas).includes('+')?String(b.dezenas).replace('+',' números + ')+' trevos':b.dezenas+' números';return `${b.jogos} jogo${b.jogos>1?'s':''} de ${dz}`};
+function renderCombos(combos){
+  if(!combos.length) return '';
+  const itens=combos.map(cb=>{
+    const linhas=cb.partes.map(p=>`${DATA.concursos[p.mod].nome} · ${descJogos(p)}`);
+    const lis=cb.partes.map((p,i)=>`<li style="--pc:${DATA.concursos[p.mod].cor}"><i></i><span>${esc(linhas[i])}</span><em>${brl(p.valor)}</em></li>`).join('');
+    const msg=`Olá! Quero o combo "${cb.nome}" (total ${brl(cb.valor)}):\n`+cb.partes.map((p,i)=>`• 1 cota ${linhas[i]} (${brl(p.valor)})`).join('\n');
+    const badge=cb.restantes<=3?'<span class="badge hot">Últimos combos</span>':`<span class="badge">${cb.restantes} disponíveis</span>`;
+    return `<article class="item cb"><div class="info"><span class="tagc">${esc(cb.tag)}</span><div class="desc" style="margin-top:6px">${esc(cb.nome)}</div><div class="meta">${esc(cb.desc)} · ${badge}</div><ul class="parts">${lis}</ul></div><div class="buy"><div class="price"><small>${cb.partes.length} cotas · total</small>${brl(cb.valor)}</div><a class="wa" href="#" data-t="${esc('Combo · '+cb.nome)}" data-s="${esc(cb.partes.length+' cotas (1 de cada bolão) · total '+brl(cb.valor))}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&m='+encodeURIComponent('Combo · '+cb.nome)+'&l='+encodeURIComponent(cb.partes.map((p,i)=>linhas[i]+' · '+brl(p.valor)).join('\n'))+'&v='+encodeURIComponent(brl(cb.valor)))}" data-h="${esc('Na CAIXA, adicione 1 cota de cada bolão do combo')}">Quero</a></div></article>`}).join('');
+  return `<section class="mod combos"><header><h2>🎁 Combos</h2><p>Mais chances juntando bolões. O preço é a soma das cotas.</p></header>${itens}</section>`;
+}
 function render(){
   const mods=abertos();
-  if(filtro!=='todas'&&!mods.includes(filtro)) filtro='todas';
-  document.getElementById('chips').innerHTML=['todas',...mods].map(m=>{
+  const combos=montaCombos(mods);
+  if(filtro!=='todas'&&!(filtro==='combo'&&combos.length)&&!mods.includes(filtro)) filtro='todas';
+  document.getElementById('chips').innerHTML=['todas',...(combos.length?['combo']:[]),...mods].map(m=>{
+    if(m==='combo') return `<button class="chip${filtro==='combo'?' on':''}" data-mod="combo">🎁 Combos</button>`;
     const c=DATA.concursos[m];
     return `<button class="chip${m===filtro?' on':''}" data-mod="${m}" style="--c:${c?c.cor:'#f3c44a'}">${m==='todas'?'Todas':esc(c.nome)}</button>`}).join('');
-  const show=filtro==='todas'?mods:[filtro];
+  const show=filtro==='todas'?mods:filtro==='combo'?[]:[filtro];
   const html=show.map(m=>{
     const c=DATA.concursos[m];
     const grupos={};
@@ -129,7 +206,8 @@ function render(){
       return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&m='+encodeURIComponent(c.nome)+'&j='+encodeURIComponent(jogos+' · '+b.cotas+' cotas')+'&v='+encodeURIComponent(brl(b.valor)))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
     return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.premio?`<div class="premio"><small>Prêmio estimado</small><b>${esc(c.premio)}</b></div>`:''}</header>${itens}</section>`;
   }).join('');
-  document.getElementById('list').innerHTML=html||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.</p>`;
+  const html2=(filtro==='todas'||filtro==='combo'?renderCombos(combos):'')+html;
+  document.getElementById('list').innerHTML=html2||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.</p>`;
 }
 document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.preventDefault();
   document.getElementById('sh-t').textContent=a.dataset.t;document.getElementById('sh-s').textContent=a.dataset.s;
