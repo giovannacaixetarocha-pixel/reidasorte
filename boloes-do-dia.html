@@ -82,15 +82,15 @@
 <body>
 <main>
   <div class="top">
-    <a class="back" href="./">‹ Voltar</a>
+    <a class="back" id="back" href="./">‹ Voltar</a>
     <div class="crown">👑</div>
     <h1>Bolões do dia <span>Rei da Sorte</span></h1>
     <p id="stamp">Carregando bolões…</p>
   </div>
   <nav class="chips" id="chips" aria-label="Filtrar por modalidade"></nav>
-  <div class="how"><b>Como comprar:</b> peça sua cota no balcão, toque em <b>Quero</b> e escolha: <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h) ou <b>Loterias CAIXA</b> (online, 24 horas, 7 dias por semana).</div>
+  <div class="how" id="how"><b>Como comprar:</b> peça sua cota no balcão, toque em <b>Quero</b> e escolha: <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h) ou <b>Loterias CAIXA</b> (online, 24 horas, 7 dias por semana).</div>
   <div id="list"></div>
-  <a class="online" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa" target="_blank" rel="noopener">Comprar online no Loterias CAIXA</a>
+  <a class="online" id="online" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa" target="_blank" rel="noopener">Comprar online no Loterias CAIXA</a>
   <p class="note">Cotas sujeitas à disponibilidade: podem esgotar a qualquer momento. Valor da cota já inclui a tarifa de serviço. Bolões fecham 15 minutos antes do sorteio.<br>Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
 </main>
 <div class="sheet-bg" id="sheet" role="dialog" aria-modal="true"><div class="sheet">
@@ -101,6 +101,15 @@
 </div></div>
 <script>
 const WA='553433334960';
+// Modo anúncio (link com ?anuncio): usado no anúncio pago do Instagram/Facebook.
+// A Meta não aceita destino que leve a jogo online sem autorização, então aqui
+// some tudo do Loterias CAIXA e o "Quero" só oferece o WhatsApp.
+const ANUNCIO=new URLSearchParams(location.search).has('anuncio');
+if(ANUNCIO){
+  document.getElementById('how').innerHTML='<b>Como comprar:</b> escolha seu bolão, toque em <b>Quero</b> e fale com a gente pelo <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h). Ou venha ao balcão: Rua Quintiliano Jardim, 12, Centro, Uberaba.';
+  document.getElementById('online').remove();
+  document.getElementById('back').remove();
+}
 // Vitrine da Rei da Sorte no Loterias CAIXA (só os bolões da Rei)
 const CAIXA_LOTERICA='caixa.html?r=5'; // redireciona para a página web da Rei no Loterias CAIXA (evita abrir o app)
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
@@ -212,7 +221,7 @@ function render(){
 }
 document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.preventDefault();
   document.getElementById('sh-t').textContent=a.dataset.t;document.getElementById('sh-s').textContent=a.dataset.s;
-  document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-h').textContent=a.dataset.h;document.getElementById('sh-wh').textContent=statusWA();document.getElementById('sh-c').href=a.dataset.c;document.getElementById('sh-c').style.display=a.dataset.c?'':'none';
+  document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-h').textContent=a.dataset.h;document.getElementById('sh-wh').textContent=statusWA();document.getElementById('sh-c').href=a.dataset.c;document.getElementById('sh-c').style.display=(a.dataset.c&&!ANUNCIO)?'':'none';
   document.getElementById('sheet').classList.add('on')});
 function statusWA(){
   const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
