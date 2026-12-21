@@ -54,6 +54,7 @@
   .item.cb{flex-direction:column;align-items:stretch;gap:10px}
   .item.cb .buy{flex-direction:row;align-items:center;justify-content:space-between}
   .item.cb .price{text-align:left}
+  .dzh{margin:14px 16px 4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--gold-2);border-bottom:1px solid rgba(243,196,74,.25);padding-bottom:4px}
   .parts{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
   .parts li{display:flex;align-items:center;gap:8px;font-size:13.5px;background:rgba(255,255,255,.05);border-radius:10px;padding:7px 10px}
   .parts li i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pc)}
@@ -210,14 +211,18 @@ function render(){
       const g=grupos[k]||(grupos[k]={...b,restantes:0,valores:new Set(),combo:null});
       g.restantes+=b.restantes; g.valores.add(b.valor); g.valor=Math.min(g.valor,b.valor);
       if(/^combo/i.test(b.nome)) g.combo=g.combo||b.nome;});
-    const itens=Object.values(grupos).sort((a,b)=>a.valor-b.valor).map(b=>{
+    const dzN=d=>String(d).split('+').map(Number);
+    const ord=Object.values(grupos).sort((a,b)=>{const x=dzN(a.dezenas),y=dzN(b.dezenas);return (x[0]-y[0])||((x[1]||0)-(y[1]||0))||(a.jogos-b.jogos)||(a.valor-b.valor)});
+    let dzAnt=null;
+    const itens=ord.map(b=>{
+      const dzK=String(b.dezenas);const sub=dzK!==dzAnt?`<h4 class="dzh">${dzK.includes('+')?dzK.replace('+',' números + ')+' trevos':dzK+' dezenas'}</h4>`:'';dzAnt=dzK;
       const dz=String(b.dezenas).includes('+')?String(b.dezenas).replace('+',' números + ')+' trevos':b.dezenas+' números';
       const jogos=`${b.jogos} jogo${b.jogos>1?'s':''} de ${dz}`;
       const combo=b.combo&&b.valores.size===1?`<div class="combo">${esc(b.combo)}</div>`:'';
       const aPartir=b.valores.size>1;
       const msg=`Olá! Quero cota do bolão ${c.nome} (${jogos})${aPartir?'':`, cota de ${brl(b.valor)}`}.`;
       const badge=b.restantes<=3?'<span class="badge hot">Últimas cotas</span>':`<span class="badge">${b.restantes} cotas disponíveis</span>`;
-      return `<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-pl="${aPartir?'cota a partir de':'valor da cota'}" data-p="${brl(b.valor)}" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&m='+encodeURIComponent(c.nome)+'&j='+encodeURIComponent(jogos+' · '+b.cotas+' cotas')+'&v='+encodeURIComponent(brl(b.valor)))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
+      return sub+`<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-pl="${aPartir?'cota a partir de':'valor da cota'}" data-p="${brl(b.valor)}" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&m='+encodeURIComponent(c.nome)+'&j='+encodeURIComponent(jogos+' · '+b.cotas+' cotas')+'&v='+encodeURIComponent(brl(b.valor)))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
     return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.premio?`<div class="premio"><small>Prêmio estimado</small><b>${esc(c.premio)}</b></div>`:''}</header>${itens}</section>`;
   }).join('');
   const html2=(filtro==='todas'||filtro==='combo'?renderCombos(combos):'')+html;
