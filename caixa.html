@@ -39,18 +39,12 @@
     document.getElementById('card').style.display = 'block';
     document.getElementById('cm').textContent = q.get('m');
     document.getElementById('cj').textContent = q.get('j') || '';
-    document.getElementById('cv').textContent = q.get('v') ? (q.get('l') ? 'Total ' : 'Cota de ') + q.get('v') : '';
-    if (q.get('l')) {  // combo: lista de bolões, 1 cota de cada
-      document.querySelector('#card div').textContent = 'Adicione 1 cota de cada bolão';
-      document.getElementById('dica').textContent = 'Na CAIXA (app ou site), adicione ao carrinho 1 cota de cada um destes bolões:';
-      document.getElementById('cj').innerHTML = '';
-      q.get('l').split('\n').forEach(t => { const d = document.createElement('div'); d.textContent = '• ' + t; d.style.cssText = 'text-align:left;margin-top:4px;font-size:14px'; document.getElementById('cj').appendChild(d); });
-    }
+    document.getElementById('cv').textContent = q.get('v') ? 'Cota de ' + q.get('v') : '';
   } else {
     if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
   }
   document.getElementById('go').href = URL_CAIXA;
-  let n = q.get('l') ? 25 : q.get('m') ? 8 : 1;  // combo: mais tempo para anotar
+  let n = q.get('m') ? 8 : 1;
   document.getElementById('n').textContent = n;
   const tick = setInterval(() => { n--; document.getElementById('n').textContent = Math.max(n,0); if (n <= 0) { clearInterval(tick); location.replace(URL_CAIXA); } }, 1000);
 </script>
