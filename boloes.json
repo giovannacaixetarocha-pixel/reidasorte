@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T13:51:58-03:00",
+ "atualizado": "2026-12-21T07:29:09-03:00",
  "ordem": [
   "virada",
   "mais",
@@ -53,7 +53,7 @@
    "jogos": 2,
    "dezenas": "9",
    "cotas": 23,
-   "restantes": 22,
+   "restantes": 20,
    "valor": 59.15
   },
   {
@@ -86,15 +86,6 @@
   {
    "mod": "virada",
    "nome": "Bolão Mega da Virada",
-   "jogos": 4,
-   "dezenas": "7",
-   "cotas": 10,
-   "restantes": 2,
-   "valor": 22.68
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
    "jogos": 3,
    "dezenas": "7",
    "cotas": 12,
@@ -109,15 +100,6 @@
    "cotas": 12,
    "restantes": 8,
    "valor": 14.17
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
-   "jogos": 10,
-   "dezenas": "6",
-   "cotas": 6,
-   "restantes": 1,
-   "valor": 13.5
   },
   {
    "mod": "virada",
@@ -143,7 +125,7 @@
    "jogos": 10,
    "dezenas": "7",
    "cotas": 50,
-   "restantes": 46,
+   "restantes": 45,
    "valor": 11.34
   },
   {
