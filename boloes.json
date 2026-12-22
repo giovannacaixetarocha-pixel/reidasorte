@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T07:52:27-03:00",
+ "atualizado": "2026-12-22T08:00:49-03:00",
  "ordem": [
   "virada",
   "lotofacil",
@@ -238,7 +238,7 @@
    "jogos": 10,
    "dezenas": "6",
    "cotas": 8,
-   "restantes": 8,
+   "restantes": 7,
    "valor": 10.12
   },
   {
@@ -382,7 +382,7 @@
    "jogos": 5,
    "dezenas": "5",
    "cotas": 3,
-   "restantes": 3,
+   "restantes": 2,
    "valor": 6.75
   },
   {
@@ -418,7 +418,7 @@
    "jogos": 9,
    "dezenas": "15",
    "cotas": 7,
-   "restantes": 7,
+   "restantes": 5,
    "valor": 6.07
   },
   {
