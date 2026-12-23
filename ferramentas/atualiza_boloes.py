@@ -64,13 +64,21 @@ for blk in d.get('concursos', []):
     if not m: print('CONCURSO NÃO LIDO:', blk[:90]); continue
     conc, dia, mes, ano, hora = m.groups()
     ano = ano or ano_do_sorteio(int(dia), int(mes))
-    sorteios[int(conc)] = (f'{ano}-{mes}-{dia}', hora)
+    novo, atual = (f'{ano}-{mes}-{dia}', hora), sorteios.get(int(conc))
+    if atual and atual != novo:
+        # o FalconLOT às vezes traz duas datas para o mesmo concurso (ex.: Loteca 1291, 26/12 11:00 e 29/12):
+        # vale a que tem hora; no empate, a mais cedo, para nunca oferecer bolão já fechado
+        novo = min(atual, novo, key=lambda x: (x[1] is None, x))
+        if atual[0] != f'{ano}-{mes}-{dia}': print('DUAS DATAS para o concurso', conc, '- usando', *filter(None, novo))
+    sorteios[int(conc)] = novo
 conc_out = {}
 for key, conc in concurso_por_mod.items():
     nome, cor = next((n,cor) for _,k,n,cor in MAP if k == key)
     data, hora = sorteios.get(conc, (None, None))
     prev = old.get('concursos', {}).get(key, {})
-    if data:
+    if data and not hora and key != 'virada' and prev.get('concurso') == conc:
+        iso = prev['sorteio']  # sem hora nesta leitura: mantém o que já estava no catálogo
+    elif data:
         hora = '11:00' if key == 'virada' else hora or '21:00'  # Mega da Virada 2026: 01/01/2027 às 11h (site da CAIXA)
         iso = f'{data}T{hora}:00-03:00'
     elif prev.get('concurso') == conc:
