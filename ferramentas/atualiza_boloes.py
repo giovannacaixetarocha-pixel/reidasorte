@@ -2,11 +2,12 @@
 
 Uso: python3 -I ferramentas/atualiza_boloes.py extracao.json boloes.json
 extracao.json = {"lista": ["<texto de cada article.lb-row.lb-venda>", ...],
-                 "concursos": ["Mega-Sena\\nConcurso 3100 · sorteio 01/01/2027", ...],
+                 "concursos": ["Lotofácil\\n\\nConcurso 3862 · quarta 23/12 · sorteio 21:00", ...],
+                 (também aceita o formato antigo "Concurso 3100 · sorteio 01/01/2027")
                  "premios": [["3100", "1 Bilhão"], ...]}  (opcional)
 """
 import sys, json, re
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 BR = timezone(timedelta(hours=-3))
 MAP = [  # (palavra no nome do bolão / modalidade, chave, nome, cor)
  ('Mega da Virada','virada','Mega da Virada','#209869'),
@@ -49,17 +50,36 @@ for conc, nome, j, dz, tr, c, r, v in pend:
     if not key: print('SEM MODALIDADE:', nome, conc); continue
     boloes.append({'mod':key,'nome':nome,'jogos':int(j),'dezenas':dz+('+'+tr if tr else ''),
                    'cotas':int(c),'restantes':int(r),'valor':float(v.replace('.','').replace(',','.'))})
-sorteios = {}
+def ano_do_sorteio(dia, mes):
+    """O FalconLOT não informa o ano: usa o que deixa a data mais perto de hoje."""
+    hoje = datetime.now(BR).date()
+    datas = []
+    for ano in (hoje.year - 1, hoje.year, hoje.year + 1):
+        try: datas.append(date(ano, mes, dia))
+        except ValueError: pass  # 29/02 em ano não bissexto
+    return min(datas, key=lambda x: abs(x - hoje)).year
+sorteios = {}  # concurso -> (data ISO, hora "HH:MM" ou None)
 for blk in d.get('concursos', []):
-    m = re.search(r'(.+?)\s*\n?\s*Concurso (\d+) · sorteio (\d{2})/(\d{2})/(\d{4})', blk)
-    if m: sorteios[int(m.group(2))] = (m.group(1).strip(), f'{m.group(5)}-{m.group(4)}-{m.group(3)}')
+    m = re.search(r'Concurso (\d+) · (?:sorteio )?(?:[^\W\d]+(?:-feira)? )?(\d{2})/(\d{2})(?:/(\d{4}))?(?: · sorteio (\d{2}:\d{2}))?', blk)
+    if not m: print('CONCURSO NÃO LIDO:', blk[:90]); continue
+    conc, dia, mes, ano, hora = m.groups()
+    ano = ano or ano_do_sorteio(int(dia), int(mes))
+    novo, atual = (f'{ano}-{mes}-{dia}', hora), sorteios.get(int(conc))
+    if atual and atual != novo:
+        # o FalconLOT às vezes traz duas datas para o mesmo concurso (ex.: Loteca 1291, 26/12 11:00 e 29/12):
+        # vale a que tem hora; no empate, a mais cedo, para nunca oferecer bolão já fechado
+        novo = min(atual, novo, key=lambda x: (x[1] is None, x))
+        if atual[0] != f'{ano}-{mes}-{dia}': print('DUAS DATAS para o concurso', conc, '- usando', *filter(None, novo))
+    sorteios[int(conc)] = novo
 conc_out = {}
 for key, conc in concurso_por_mod.items():
     nome, cor = next((n,cor) for _,k,n,cor in MAP if k == key)
-    data = sorteios.get(conc, (None, None))[1]
+    data, hora = sorteios.get(conc, (None, None))
     prev = old.get('concursos', {}).get(key, {})
-    if data:
-        hora = '11:00' if key == 'virada' else '21:00'  # Mega da Virada 2026: 01/01/2027 às 11h (site da CAIXA)
+    if data and not hora and key != 'virada' and prev.get('concurso') == conc:
+        iso = prev['sorteio']  # sem hora nesta leitura: mantém o que já estava no catálogo
+    elif data:
+        hora = '11:00' if key == 'virada' else hora or '21:00'  # Mega da Virada 2026: 01/01/2027 às 11h (site da CAIXA)
         iso = f'{data}T{hora}:00-03:00'
     elif prev.get('concurso') == conc:
         iso = prev['sorteio']
