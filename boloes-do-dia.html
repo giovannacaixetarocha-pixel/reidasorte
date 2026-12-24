@@ -62,6 +62,7 @@
   .parts li em{font-style:normal;font-weight:700;color:var(--muted);white-space:nowrap}
   .wpp-only{margin-top:8px;font-size:12.5px;font-weight:700;color:#7ee2a8}
   .tagc{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(243,196,74,.18);color:var(--gold-2);border-radius:999px;padding:3px 9px}
+  .aviso{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:var(--gold-2);color:#0d2350;font-size:14px;line-height:1.5}
   .empty{margin:30px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
   .empty a{color:var(--gold-2)}
   .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
@@ -92,11 +93,12 @@
     <h1>Bolões do dia <span>Rei da Sorte</span></h1>
     <p id="stamp">Carregando bolões…</p>
   </div>
+  <div class="aviso" id="aviso" hidden></div>
   <nav class="chips" id="chips" aria-label="Filtrar por modalidade"></nav>
   <div class="how" id="how"><b>Como comprar:</b> peça sua cota no balcão, toque em <b>Quero</b> e escolha: <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h) ou <b>Loterias CAIXA</b> (online, 24 horas, 7 dias por semana).</div>
   <div id="list"></div>
   <a class="online" id="online" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa" target="_blank" rel="noopener">Comprar online no Loterias CAIXA</a>
-  <p class="note">Cotas sujeitas à disponibilidade: podem esgotar a qualquer momento. Valor da cota já inclui a tarifa de serviço. Bolões fecham 15 minutos antes do sorteio.<br>Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
+  <p class="note">Cotas sujeitas à disponibilidade: podem esgotar a qualquer momento. Valor da cota já inclui a tarifa de serviço. <span id="fechamento">Bolões fecham 15 minutos antes do sorteio.</span><br>Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
 </main>
 <div class="sheet-bg" id="sheet" role="dialog" aria-modal="true"><div class="sheet">
   <h3 id="sh-t"></h3><div class="shp"><small id="sh-pl"></small><b id="sh-p"></b></div><p class="sub" id="sh-s"></p>
@@ -122,9 +124,31 @@ const fmtData=iso=>{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{d
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DATA=null, filtro=(location.hash||'#todas').slice(1);
+// Dias com horário diferente. loja = hora em que a lotérica fecha (balcão e WhatsApp);
+// apostas = hora em que a CAIXA encerra as apostas dos sorteios desse dia (Mega da Virada não entra).
+const DIAS_ESPECIAIS={'2026-12-24':{loja:'14:00',apostas:'16:00'}};
+const isoSP=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const naHora=(dia,h)=>new Date(`${dia}T${h}:00-03:00`).getTime();
+const hTxt=h=>h.replace(/^0/,'').replace(':00','h').replace(':','h');
+const especialHoje=()=>DIAS_ESPECIAIS[isoSP(Date.now())];
+const lojaFechou=()=>{const e=especialHoje();return !!e&&Date.now()>=naHora(isoSP(Date.now()),e.loja)};
+// sai do catálogo 15 min antes do sorteio ou, em dia especial, 15 min antes de a CAIXA encerrar as apostas
+function saiDoCatalogo(m){
+  const s=DATA.concursos[m].sorteio, e=m!=='virada'&&DIAS_ESPECIAIS[isoSP(s)];
+  return (e?naHora(isoSP(s),e.apostas):new Date(s).getTime())-15*60000;
+}
+const soOnline=m=>lojaFechou()&&m!=='virada'&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now());
+function renderAviso(mods){
+  const e=especialHoje(), el=document.getElementById('aviso');
+  el.hidden=!e; document.getElementById('fechamento').hidden=!!e;
+  if(!e) return;
+  const temHoje=mods.some(m=>m!=='virada'&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now()));
+  el.innerHTML=(lojaFechou()?`<b>A lotérica já fechou hoje</b> (atendimento até as ${hTxt(e.loja)}).`:`<b>Hoje a lotérica atende até as ${hTxt(e.loja)}</b>, no balcão e no WhatsApp.`)
+    +(temHoje?` Para os sorteios de hoje, a CAIXA aceita apostas até as ${hTxt(e.apostas)}${lojaFechou()?', só pelo Loterias CAIXA':''}.`:' As apostas para os sorteios de hoje já estão encerradas aqui no catálogo.');
+}
 function abertos(){
   const agora=Date.now();
-  return DATA.ordem.filter(m=>{const c=DATA.concursos[m];return c&&new Date(c.sorteio).getTime()-15*60000>agora&&DATA.boloes.some(b=>b.mod===m&&b.restantes>0)});
+  return DATA.ordem.filter(m=>{const c=DATA.concursos[m];return c&&saiDoCatalogo(m)>agora&&DATA.boloes.some(b=>b.mod===m&&b.restantes>0)});
 }
 function quando(c){
   const s=new Date(c.sorteio), hoje=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
@@ -161,7 +185,7 @@ function diaDosSorteios(mods){
 }
 function montaCombos(mods){
   const dia=diaDosSorteios(mods), hojeSP=diaSP(new Date().toISOString());
-  const doDia=dia?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
+  const doDia=dia&&!(lojaFechou()&&dia===hojeSP)?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
   const rotDia=dia&&dia!==hojeSP?'de '+dia.slice(0,5):'do dia';
   const out=[];
   COMBOS.forEach(cb=>{
@@ -196,6 +220,7 @@ function renderCombos(combos){
 }
 function render(){
   const mods=abertos();
+  renderAviso(mods);
   const combos=montaCombos(mods);
   if(filtro!=='todas'&&!(filtro==='combo'&&combos.length)&&!mods.includes(filtro)) filtro='todas';
   document.getElementById('chips').innerHTML=['todas',...(combos.length?['combo']:[]),...mods].map(m=>{
@@ -222,7 +247,7 @@ function render(){
       const aPartir=b.valores.size>1;
       const msg=`Olá! Quero cota do bolão ${c.nome} (${jogos})${aPartir?'':`, cota de ${brl(b.valor)}`}.`;
       const badge=b.restantes<=3?'<span class="badge hot">Últimas cotas</span>':`<span class="badge">${b.restantes} cotas disponíveis</span>`;
-      return sub+`<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-pl="${aPartir?'cota a partir de':'valor da cota'}" data-p="${brl(b.valor)}" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&m='+encodeURIComponent(c.nome)+'&j='+encodeURIComponent(jogos+' · '+b.cotas+' cotas')+'&v='+encodeURIComponent(brl(b.valor)))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
+      return sub+`<article class="item"><div class="info">${combo}<div class="desc">${jogos}</div><div class="meta">${aPartir?'várias opções de cotas':b.cotas+' cotas por bolão'} · ${badge}</div></div><div class="buy"><div class="price"><small>${aPartir?'cota a partir de':'cota'}</small>${brl(b.valor)}</div><a class="wa" href="#" data-m="${m}" data-pl="${aPartir?'cota a partir de':'valor da cota'}" data-p="${brl(b.valor)}" data-t="${esc(c.nome+' · '+jogos)}" data-s="${esc('Cota de '+brl(b.valor)+' · '+b.cotas+' cotas por bolão')}" data-w="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" data-c="${esc(CAIXA_LOTERICA+'&m='+encodeURIComponent(c.nome)+'&j='+encodeURIComponent(jogos+' · '+b.cotas+' cotas')+'&v='+encodeURIComponent(brl(b.valor)))}" data-h="${esc('Na CAIXA, toque em '+c.nome+' e adicione a cota de '+brl(b.valor))}">Quero</a></div></article>`}).join('');
     return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.premio?`<div class="premio"><small>Prêmio estimado</small><b>${esc(c.premio)}</b></div>`:''}</header>${itens}</section>`;
   }).join('');
   const html2=(filtro==='todas'||filtro==='combo'?renderCombos(combos):'')+html;
@@ -231,9 +256,12 @@ function render(){
 document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.preventDefault();
   document.getElementById('sh-t').textContent=a.dataset.t;document.getElementById('sh-s').textContent=a.dataset.s;document.getElementById('sh-p').textContent=a.dataset.p||'';document.getElementById('sh-pl').textContent=a.dataset.pl||'';
   document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-h').textContent=a.dataset.h;document.getElementById('sh-wh').textContent=statusWA();document.getElementById('sh-c').href=a.dataset.c;document.getElementById('sh-c').style.display=a.dataset.c?'':'none';
+  document.getElementById('sh-w').style.display=a.dataset.m&&soOnline(a.dataset.m)?'none':'';
   document.getElementById('sheet').classList.add('on')});
 function statusWA(){
   const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  const e=especialHoje();
+  if(e&&(lojaFechou()||n.getHours()*60+n.getMinutes()>=460)) return lojaFechou()?`🔴 Fechado hoje desde as ${hTxt(e.loja)}: respondemos quando abrirmos`:`🟢 Atendendo agora · Hoje até as ${hTxt(e.loja)}`;
   const d=n.getDay(), m=n.getHours()*60+n.getMinutes();
   const aberto=(d>=1&&d<=5&&m>=460&&m<1050)||(d===6&&m>=480&&m<840);
   return (aberto?'🟢 Atendendo agora':'🔴 Fora do horário: respondemos quando abrirmos')+' · Seg a sex 07h40–17h30, sáb 08h–14h';
