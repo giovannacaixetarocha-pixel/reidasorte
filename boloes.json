@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T10:47:52-03:00",
+ "atualizado": "2026-12-24T11:51:48-03:00",
  "ordem": [
   "virada",
   "lotofacil",
@@ -152,15 +152,6 @@
    "cotas": 50,
    "restantes": 43,
    "valor": 11.34
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
-   "jogos": 10,
-   "dezenas": "6",
-   "cotas": 8,
-   "restantes": 1,
-   "valor": 10.12
   },
   {
    "mod": "virada",
@@ -321,15 +312,6 @@
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 1,
-   "valor": 9.45
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 10,
-   "dezenas": "15",
-   "cotas": 5,
    "restantes": 2,
    "valor": 9.45
   },
@@ -366,15 +348,6 @@
    "jogos": 1,
    "dezenas": "8",
    "cotas": 3,
-   "restantes": 3,
-   "valor": 8.99
-  },
-  {
-   "mod": "dds",
-   "nome": "Bolão Dia de Sorte",
-   "jogos": 1,
-   "dezenas": "8",
-   "cotas": 3,
    "restantes": 1,
    "valor": 8.99
   },
@@ -402,7 +375,7 @@
    "jogos": 5,
    "dezenas": "5",
    "cotas": 3,
-   "restantes": 2,
+   "restantes": 1,
    "valor": 6.75
   },
   {
@@ -438,7 +411,7 @@
    "jogos": 9,
    "dezenas": "15",
    "cotas": 7,
-   "restantes": 5,
+   "restantes": 4,
    "valor": 6.07
   },
   {
