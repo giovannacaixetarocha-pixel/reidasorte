@@ -219,9 +219,9 @@
   }
 
 
-  // Véspera de Natal: atendimento até as 14h
-  if (new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}) === '2026-12-24')
-    document.getElementById('wa-horario').textContent = 'Hoje, 24/12, atendimento até as 14h';
+  // Natal: 24/12 até as 14h, 25/12 fechado
+  const natal = {'2026-12-24':'Hoje, 24/12, atendimento até as 14h', '2026-12-25':'Hoje, 25/12, fechado. Compre no Loterias CAIXA'}[new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})];
+  if (natal) document.getElementById('wa-horario').textContent = natal;
 
   document.getElementById('share').addEventListener('click', async () => {
     const data = {title:'Lotérica Rei da Sorte', text:'Bolões e apostas na Lotérica Rei da Sorte, Uberaba-MG', url:location.href};

@@ -126,7 +126,10 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let DATA=null, filtro=(location.hash||'#todas').slice(1);
 // Dias com horário diferente. loja = hora em que a lotérica fecha (balcão e WhatsApp);
 // apostas = hora em que a CAIXA encerra as apostas dos sorteios desse dia (Mega da Virada não entra).
-const DIAS_ESPECIAIS={'2026-12-24':{loja:'14:00',apostas:'16:00'}};
+// fechada = lotérica não abre no dia.
+const DIAS_ESPECIAIS={'2026-12-24':{loja:'14:00',apostas:'16:00'},'2026-12-25':{fechada:true},'2027-01-01':{fechada:true}};
+// Horário normal da lotérica por dia da semana (0 = domingo, fechada)
+const SEMANA=['07:40','17:30'], HORARIO={1:SEMANA,2:SEMANA,3:SEMANA,4:SEMANA,5:SEMANA,6:['08:00','14:00']};
 // Mega da Virada 3100: a CAIXA encerra as apostas às 22h de 31/12; cotas de bolão pelo Loterias CAIXA, até as 9h de 01/01.
 const VIRADA={apostas:new Date('2026-12-31T22:00:00-03:00').getTime(),online:new Date('2027-01-01T09:00:00-03:00').getTime()};
 const viradaSoOnline=()=>Date.now()>=VIRADA.apostas;
@@ -134,21 +137,38 @@ const isoSP=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Pau
 const naHora=(dia,h)=>new Date(`${dia}T${h}:00-03:00`).getTime();
 const hTxt=h=>h.replace(/^0/,'').replace(':00','h').replace(':','h');
 const especialHoje=()=>DIAS_ESPECIAIS[isoSP(Date.now())];
-const lojaFechou=()=>{const e=especialHoje();return !!e&&Date.now()>=naHora(isoSP(Date.now()),e.loja)};
+function jornada(dia){  // [abre, fecha] do dia, ou null se não abre
+  const e=DIAS_ESPECIAIS[dia]||{}, h=HORARIO[new Date(dia+'T12:00:00Z').getUTCDay()];
+  return e.fechada||!h?null:[h[0],e.loja||h[1]];
+}
+// Com a lotérica fechada, o cardápio vende só pelo Loterias CAIXA (decisão da Giovanna, 24/12):
+// some o WhatsApp e somem os combos, que não existem no Loterias CAIXA.
+function lojaAberta(){
+  const dia=isoSP(Date.now()), j=jornada(dia);
+  return !!j&&Date.now()>=naHora(dia,j[0])&&Date.now()<naHora(dia,j[1]);
+}
+function proximaAbertura(){
+  for(let i=0;i<15;i++){
+    const t=Date.now()+i*864e5, dia=isoSP(t), j=jornada(dia);
+    if(j&&naHora(dia,j[0])>Date.now()) return (i===0?'hoje':i===1?'amanhã':new Date(t).toLocaleDateString('pt-BR',{weekday:'long',timeZone:'America/Sao_Paulo'}))+`, ${fmtData(new Date(t).toISOString())}, às ${hTxt(j[0])}`;
+  }
+  return 'em breve';
+}
 // sai do catálogo 15 min antes do sorteio ou, em dia especial, 15 min antes de a CAIXA encerrar as apostas
 function saiDoCatalogo(m){
   if(m==='virada') return VIRADA.online; // até o fim do período exclusivo de bolões (decisão da Giovanna, 24/12)
   const s=DATA.concursos[m].sorteio, e=DIAS_ESPECIAIS[isoSP(s)];
-  return (e?naHora(isoSP(s),e.apostas):new Date(s).getTime())-15*60000;
+  return (e&&e.apostas?naHora(isoSP(s),e.apostas):new Date(s).getTime())-15*60000;
 }
-const soOnline=m=>m==='virada'?viradaSoOnline():lojaFechou()&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now());
+const soOnline=m=>!lojaAberta()||(m==='virada'&&viradaSoOnline());
 function renderAviso(mods){
-  const e=especialHoje(), el=document.getElementById('aviso');
-  el.hidden=!e; document.getElementById('fechamento').hidden=!!e;
-  if(!e) return;
+  const e=especialHoje()||{}, aberta=lojaAberta(), el=document.getElementById('aviso');
+  el.hidden=aberta&&!e.loja; document.getElementById('fechamento').hidden=!!e.apostas;
+  if(el.hidden) return;
   const temHoje=mods.some(m=>m!=='virada'&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now()));
-  el.innerHTML=(lojaFechou()?`<b>A lotérica já fechou hoje</b> (atendimento até as ${hTxt(e.loja)}).`:`<b>Hoje a lotérica atende até as ${hTxt(e.loja)}</b>, no balcão e no WhatsApp.`)
-    +(temHoje?` Para os sorteios de hoje, a CAIXA aceita apostas até as ${hTxt(e.apostas)}${lojaFechou()?', só pelo Loterias CAIXA':''}.`:' As apostas para os sorteios de hoje já estão encerradas aqui no catálogo.');
+  el.innerHTML=(aberta?`<b>Hoje a lotérica atende até as ${hTxt(e.loja)}</b>, no balcão e no WhatsApp.`
+      :`<b>A lotérica está fechada agora.</b> Compre online pelo <b>Loterias CAIXA</b>, 24 horas. Balcão, WhatsApp e combos voltam ${proximaAbertura()}.`)
+    +(!e.apostas?'':temHoje?` Para os sorteios de hoje, a CAIXA aceita apostas até as ${hTxt(e.apostas)}.`:' Os bolões dos sorteios de hoje já saíram do cardápio.');
 }
 function abertos(){
   const agora=Date.now();
@@ -188,9 +208,10 @@ function diaDosSorteios(mods){
   return datas.length?diaSP(datas[0]):null;
 }
 function montaCombos(mods){
-  if(viradaSoOnline()) mods=mods.filter(m=>m!=='virada'); // combos não são vendidos no Loterias CAIXA
+  if(!lojaAberta()) return []; // combos não são vendidos no Loterias CAIXA
+  if(viradaSoOnline()) mods=mods.filter(m=>m!=='virada');
   const dia=diaDosSorteios(mods), hojeSP=diaSP(new Date().toISOString());
-  const doDia=dia&&!(lojaFechou()&&dia===hojeSP)?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
+  const doDia=dia?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
   const rotDia=dia&&dia!==hojeSP?'de '+dia.slice(0,5):'do dia';
   const out=[];
   COMBOS.forEach(cb=>{
@@ -256,20 +277,17 @@ function render(){
     return `<section class="mod" style="--mc:${c.cor}"><header><h2>${esc(c.nome)}</h2><p>Concurso ${c.concurso} · ${quando(c)}</p>${c.premio?`<div class="premio"><small>Prêmio estimado</small><b>${esc(c.premio)}</b></div>`:''}</header>${itens}</section>`;
   }).join('');
   const html2=(filtro==='todas'||filtro==='combo'?renderCombos(combos):'')+html;
-  document.getElementById('list').innerHTML=html2||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.</p>`;
+  document.getElementById('list').innerHTML=html2||`<p class="empty">Os bolões de hoje ainda estão sendo publicados.<br>${lojaAberta()?`Peça no balcão ou <a href="https://wa.me/${WA}">fale com a gente no WhatsApp</a>.`:`Veja no <a href="${CAIXA_LOTERICA}">Loterias CAIXA</a>.`}</p>`;
 }
 document.getElementById('list').addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.preventDefault();
+  if(!a.dataset.m&&!lojaAberta()){render();return} // combo na tela quando a loja fechou
   document.getElementById('sh-t').textContent=a.dataset.t;document.getElementById('sh-s').textContent=a.dataset.s;document.getElementById('sh-p').textContent=a.dataset.p||'';document.getElementById('sh-pl').textContent=a.dataset.pl||'';
   document.getElementById('sh-w').href=a.dataset.w;document.getElementById('sh-h').textContent=a.dataset.h;document.getElementById('sh-wh').textContent=statusWA();document.getElementById('sh-c').href=a.dataset.c;document.getElementById('sh-c').style.display=a.dataset.c?'':'none';
-  document.getElementById('sh-w').style.display=a.dataset.m&&soOnline(a.dataset.m)?'none':'';
+  document.getElementById('sh-w').style.display=soOnline(a.dataset.m)?'none':'';
   document.getElementById('sheet').classList.add('on')});
-function statusWA(){
-  const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
-  const e=especialHoje();
-  if(e&&(lojaFechou()||n.getHours()*60+n.getMinutes()>=460)) return lojaFechou()?`🔴 Fechado hoje desde as ${hTxt(e.loja)}: respondemos quando abrirmos`:`🟢 Atendendo agora · Hoje até as ${hTxt(e.loja)}`;
-  const d=n.getDay(), m=n.getHours()*60+n.getMinutes();
-  const aberto=(d>=1&&d<=5&&m>=460&&m<1050)||(d===6&&m>=480&&m<840);
-  return (aberto?'🟢 Atendendo agora':'🔴 Fora do horário: respondemos quando abrirmos')+' · Seg a sex 07h40–17h30, sáb 08h–14h';
+function statusWA(){  // só aparece com a loja aberta
+  const j=jornada(isoSP(Date.now()));
+  return j?`🟢 Atendendo agora · Hoje até as ${hTxt(j[1])}`:'';
 }
 const fecha=()=>document.getElementById('sheet').classList.remove('on');
 document.getElementById('sh-x').onclick=fecha;
