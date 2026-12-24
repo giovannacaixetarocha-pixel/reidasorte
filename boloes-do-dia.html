@@ -137,7 +137,7 @@ const especialHoje=()=>DIAS_ESPECIAIS[isoSP(Date.now())];
 const lojaFechou=()=>{const e=especialHoje();return !!e&&Date.now()>=naHora(isoSP(Date.now()),e.loja)};
 // sai do catálogo 15 min antes do sorteio ou, em dia especial, 15 min antes de a CAIXA encerrar as apostas
 function saiDoCatalogo(m){
-  if(m==='virada') return VIRADA.online-15*60000;
+  if(m==='virada') return VIRADA.online; // até o fim do período exclusivo de bolões (decisão da Giovanna, 24/12)
   const s=DATA.concursos[m].sorteio, e=DIAS_ESPECIAIS[isoSP(s)];
   return (e?naHora(isoSP(s),e.apostas):new Date(s).getTime())-15*60000;
 }
