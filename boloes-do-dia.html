@@ -127,6 +127,9 @@ let DATA=null, filtro=(location.hash||'#todas').slice(1);
 // Dias com horário diferente. loja = hora em que a lotérica fecha (balcão e WhatsApp);
 // apostas = hora em que a CAIXA encerra as apostas dos sorteios desse dia (Mega da Virada não entra).
 const DIAS_ESPECIAIS={'2026-12-24':{loja:'14:00',apostas:'16:00'}};
+// Mega da Virada 3100: a CAIXA encerra as apostas às 22h de 31/12; cotas de bolão pelo Loterias CAIXA, até as 9h de 01/01.
+const VIRADA={apostas:new Date('2026-12-31T22:00:00-03:00').getTime(),online:new Date('2027-01-01T09:00:00-03:00').getTime()};
+const viradaSoOnline=()=>Date.now()>=VIRADA.apostas;
 const isoSP=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
 const naHora=(dia,h)=>new Date(`${dia}T${h}:00-03:00`).getTime();
 const hTxt=h=>h.replace(/^0/,'').replace(':00','h').replace(':','h');
@@ -134,10 +137,11 @@ const especialHoje=()=>DIAS_ESPECIAIS[isoSP(Date.now())];
 const lojaFechou=()=>{const e=especialHoje();return !!e&&Date.now()>=naHora(isoSP(Date.now()),e.loja)};
 // sai do catálogo 15 min antes do sorteio ou, em dia especial, 15 min antes de a CAIXA encerrar as apostas
 function saiDoCatalogo(m){
-  const s=DATA.concursos[m].sorteio, e=m!=='virada'&&DIAS_ESPECIAIS[isoSP(s)];
+  if(m==='virada') return VIRADA.online; // até o fim do período exclusivo de bolões (decisão da Giovanna, 24/12)
+  const s=DATA.concursos[m].sorteio, e=DIAS_ESPECIAIS[isoSP(s)];
   return (e?naHora(isoSP(s),e.apostas):new Date(s).getTime())-15*60000;
 }
-const soOnline=m=>lojaFechou()&&m!=='virada'&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now());
+const soOnline=m=>m==='virada'?viradaSoOnline():lojaFechou()&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now());
 function renderAviso(mods){
   const e=especialHoje(), el=document.getElementById('aviso');
   el.hidden=!e; document.getElementById('fechamento').hidden=!!e;
@@ -184,6 +188,7 @@ function diaDosSorteios(mods){
   return datas.length?diaSP(datas[0]):null;
 }
 function montaCombos(mods){
+  if(viradaSoOnline()) mods=mods.filter(m=>m!=='virada'); // combos não são vendidos no Loterias CAIXA
   const dia=diaDosSorteios(mods), hojeSP=diaSP(new Date().toISOString());
   const doDia=dia&&!(lojaFechou()&&dia===hojeSP)?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
   const rotDia=dia&&dia!==hojeSP?'de '+dia.slice(0,5):'do dia';
