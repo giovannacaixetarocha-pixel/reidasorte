@@ -1,12 +1,10 @@
 {
- "atualizado": "2026-12-23T11:51:50-03:00",
+ "atualizado": "2026-12-24T07:52:01-03:00",
  "ordem": [
   "virada",
   "lotofacil",
   "quina",
-  "mais",
   "dds",
-  "dupla",
   "loteca"
  ],
  "concursos": {
@@ -17,20 +15,6 @@
    "sorteio": "2027-01-01T11:00:00-03:00",
    "premio": "R$ 1 Bilhão"
   },
-  "lotofacil": {
-   "nome": "Lotofácil",
-   "cor": "#930089",
-   "concurso": 3862,
-   "sorteio": "2026-12-23T21:00:00-03:00",
-   "premio": "R$ 5 Milhões"
-  },
-  "dupla": {
-   "nome": "Dupla Sena",
-   "cor": "#A61324",
-   "concurso": 3048,
-   "sorteio": "2026-12-23T21:00:00-03:00",
-   "premio": "R$ 850 Mil"
-  },
   "loteca": {
    "nome": "Loteca",
    "cor": "#A61324",
@@ -38,26 +22,26 @@
    "sorteio": "2026-12-26T11:00:00-03:00",
    "premio": "R$ 600 Mil"
   },
-  "mais": {
-   "nome": "+Milionária",
-   "cor": "#1D3F8F",
-   "concurso": 418,
-   "sorteio": "2026-12-23T21:00:00-03:00",
-   "premio": "R$ 129 Milhões"
-  },
   "quina": {
    "nome": "Quina",
    "cor": "#260085",
-   "concurso": 7194,
-   "sorteio": "2026-12-23T21:00:00-03:00",
-   "premio": "R$ 600 Mil"
+   "concurso": 7195,
+   "sorteio": "2026-12-24T17:00:00-03:00",
+   "premio": "R$ 5,6 Milhões"
+  },
+  "lotofacil": {
+   "nome": "Lotofácil",
+   "cor": "#930089",
+   "concurso": 3863,
+   "sorteio": "2026-12-24T17:00:00-03:00",
+   "premio": "R$ 2 Milhões"
   },
   "dds": {
    "nome": "Dia de Sorte",
    "cor": "#CB852B",
-   "concurso": 1380,
-   "sorteio": "2026-12-23T21:00:00-03:00",
-   "premio": "R$ 1,5 Milhão"
+   "concurso": 1381,
+   "sorteio": "2026-12-24T17:00:00-03:00",
+   "premio": "R$ 1,7 Milhão"
   }
  },
  "boloes": [
@@ -112,7 +96,7 @@
    "jogos": 4,
    "dezenas": "7",
    "cotas": 10,
-   "restantes": 10,
+   "restantes": 9,
    "valor": 22.68
   },
   {
@@ -121,19 +105,10 @@
    "jogos": 1,
    "dezenas": "8",
    "cotas": 15,
-   "restantes": 15,
+   "restantes": 13,
    "valor": 15.12
   },
   {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 1,
-   "dezenas": "16",
-   "cotas": 6,
-   "restantes": 3,
-   "valor": 12.59
-  },
-  {
    "mod": "virada",
    "nome": "Bolão Mega da Virada",
    "jogos": 3,
@@ -157,7 +132,7 @@
    "jogos": 3,
    "dezenas": "7",
    "cotas": 14,
-   "restantes": 12,
+   "restantes": 10,
    "valor": 12.14
   },
   {
@@ -166,7 +141,7 @@
    "jogos": 10,
    "dezenas": "6",
    "cotas": 7,
-   "restantes": 4,
+   "restantes": 3,
    "valor": 11.57
   },
   {
@@ -238,7 +213,7 @@
    "jogos": 10,
    "dezenas": "6",
    "cotas": 8,
-   "restantes": 7,
+   "restantes": 6,
    "valor": 10.12
   },
   {
@@ -257,15 +232,6 @@
    "dezenas": "6",
    "cotas": 8,
    "restantes": 7,
-   "valor": 10.12
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
-   "jogos": 10,
-   "dezenas": "6",
-   "cotas": 8,
-   "restantes": 1,
    "valor": 10.12
   },
   {
@@ -341,30 +307,12 @@
    "valor": 10.12
   },
   {
-   "mod": "dupla",
-   "nome": "Bolão Dupla Sena",
-   "jogos": 10,
-   "dezenas": "6",
-   "cotas": 4,
-   "restantes": 3,
-   "valor": 10.12
-  },
-  {
    "mod": "loteca",
    "nome": "Bolão Loteca",
    "jogos": 1,
    "dezenas": "20",
    "cotas": 10,
-   "restantes": 10,
-   "valor": 9.72
-  },
-  {
-   "mod": "mais",
-   "nome": "Bolão +Milionária",
-   "jogos": 4,
-   "dezenas": "6+3",
-   "cotas": 10,
-   "restantes": 3,
+   "restantes": 9,
    "valor": 9.72
   },
   {
@@ -373,7 +321,7 @@
    "jogos": 2,
    "dezenas": "6",
    "cotas": 5,
-   "restantes": 3,
+   "restantes": 5,
    "valor": 9.72
   },
   {
@@ -382,7 +330,7 @@
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 1,
+   "restantes": 5,
    "valor": 9.45
   },
   {
@@ -400,97 +348,106 @@
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 3,
+   "restantes": 4,
    "valor": 9.45
   },
   {
-   "mod": "mais",
-   "nome": "Bolão +Milionária",
-   "jogos": 14,
-   "dezenas": "6+2",
-   "cotas": 12,
+   "mod": "virada",
+   "nome": "Bolão Mega da Virada",
+   "jogos": 7,
+   "dezenas": "6",
+   "cotas": 6,
+   "restantes": 5,
+   "valor": 9.44
+  },
+  {
+   "mod": "virada",
+   "nome": "Bolão Mega da Virada",
+   "jogos": 7,
+   "dezenas": "6",
+   "cotas": 6,
+   "restantes": 5,
+   "valor": 9.44
+  },
+  {
+   "mod": "virada",
+   "nome": "Bolão Mega da Virada",
+   "jogos": 7,
+   "dezenas": "6",
+   "cotas": 6,
+   "restantes": 3,
+   "valor": 9.44
+  },
+  {
+   "mod": "dds",
+   "nome": "Bolão Dia de Sorte",
+   "jogos": 1,
+   "dezenas": "8",
+   "cotas": 3,
+   "restantes": 3,
+   "valor": 8.99
+  },
+  {
+   "mod": "dds",
+   "nome": "Bolão Dia de Sorte",
+   "jogos": 1,
+   "dezenas": "8",
+   "cotas": 3,
+   "restantes": 2,
+   "valor": 8.99
+  },
+  {
+   "mod": "quina",
+   "nome": "Bolão Quina",
+   "jogos": 5,
+   "dezenas": "5",
+   "cotas": 3,
+   "restantes": 3,
+   "valor": 6.75
+  },
+  {
+   "mod": "quina",
+   "nome": "Bolão Quina",
+   "jogos": 5,
+   "dezenas": "5",
+   "cotas": 3,
+   "restantes": 3,
+   "valor": 6.75
+  },
+  {
+   "mod": "quina",
+   "nome": "Bolão Quina",
+   "jogos": 5,
+   "dezenas": "5",
+   "cotas": 3,
+   "restantes": 3,
+   "valor": 6.75
+  },
+  {
+   "mod": "lotofacil",
+   "nome": "Bolão Lotofácil",
+   "jogos": 7,
+   "dezenas": "15",
+   "cotas": 5,
+   "restantes": 5,
+   "valor": 6.61
+  },
+  {
+   "mod": "lotofacil",
+   "nome": "Bolão Lotofácil",
+   "jogos": 7,
+   "dezenas": "15",
+   "cotas": 5,
+   "restantes": 5,
+   "valor": 6.61
+  },
+  {
+   "mod": "lotofacil",
+   "nome": "Bolão Lotofácil",
+   "jogos": 9,
+   "dezenas": "15",
+   "cotas": 7,
    "restantes": 7,
-   "valor": 9.44
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
-   "jogos": 7,
-   "dezenas": "6",
-   "cotas": 6,
-   "restantes": 5,
-   "valor": 9.44
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
-   "jogos": 7,
-   "dezenas": "6",
-   "cotas": 6,
-   "restantes": 5,
-   "valor": 9.44
-  },
-  {
-   "mod": "virada",
-   "nome": "Bolão Mega da Virada",
-   "jogos": 7,
-   "dezenas": "6",
-   "cotas": 6,
-   "restantes": 5,
-   "valor": 9.44
-  },
-  {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 5,
-   "dezenas": "5",
-   "cotas": 3,
-   "restantes": 2,
-   "valor": 6.75
-  },
-  {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 5,
-   "dezenas": "5",
-   "cotas": 3,
-   "restantes": 3,
-   "valor": 6.75
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 7,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 4,
-   "valor": 6.61
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 7,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 4,
-   "valor": 6.61
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 7,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 5,
-   "valor": 6.61
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 9,
-   "dezenas": "15",
-   "cotas": 7,
-   "restantes": 3,
    "valor": 6.07
   },
   {
@@ -499,25 +456,7 @@
    "jogos": 9,
    "dezenas": "15",
    "cotas": 7,
-   "restantes": 2,
-   "valor": 6.07
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 9,
-   "dezenas": "15",
-   "cotas": 7,
-   "restantes": 5,
-   "valor": 6.07
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 9,
-   "dezenas": "15",
-   "cotas": 7,
-   "restantes": 5,
+   "restantes": 7,
    "valor": 6.07
   },
   {
@@ -526,26 +465,8 @@
    "jogos": 5,
    "dezenas": "7",
    "cotas": 3,
-   "restantes": 2,
-   "valor": 5.61
-  },
-  {
-   "mod": "dupla",
-   "nome": "Bolão Dupla Sena",
-   "jogos": 5,
-   "dezenas": "6",
-   "cotas": 4,
    "restantes": 3,
-   "valor": 5.06
-  },
-  {
-   "mod": "virada",
-   "nome": "Combo Super Especial",
-   "jogos": 10,
-   "dezenas": "9",
-   "cotas": 55,
-   "restantes": 10,
-   "valor": 123.7
+   "valor": 5.61
   },
   {
    "mod": "virada",
