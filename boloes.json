@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T09:51:40-03:00",
+ "atualizado": "2026-12-29T11:52:10-03:00",
  "ordem": [
   "virada",
   "lotofacil",
@@ -109,6 +109,15 @@
   {
    "mod": "virada",
    "nome": "Bolão Mega da Virada",
+   "jogos": 10,
+   "dezenas": "7",
+   "cotas": 21,
+   "restantes": 21,
+   "valor": 27.0
+  },
+  {
+   "mod": "virada",
+   "nome": "Bolão Mega da Virada",
    "jogos": 4,
    "dezenas": "7",
    "cotas": 10,
@@ -121,7 +130,7 @@
    "jogos": 1,
    "dezenas": "8",
    "cotas": 15,
-   "restantes": 14,
+   "restantes": 12,
    "valor": 15.12
   },
   {
@@ -139,7 +148,7 @@
    "jogos": 3,
    "dezenas": "7",
    "cotas": 14,
-   "restantes": 11,
+   "restantes": 9,
    "valor": 12.14
   },
   {
@@ -157,7 +166,7 @@
    "jogos": 10,
    "dezenas": "7",
    "cotas": 50,
-   "restantes": 33,
+   "restantes": 32,
    "valor": 11.34
   },
   {
@@ -220,7 +229,7 @@
    "jogos": 10,
    "dezenas": "6",
    "cotas": 8,
-   "restantes": 3,
+   "restantes": 2,
    "valor": 10.12
   },
   {
@@ -242,6 +251,15 @@
    "valor": 10.12
   },
   {
+   "mod": "virada",
+   "nome": "Bolão Mega da Virada",
+   "jogos": 10,
+   "dezenas": "6",
+   "cotas": 8,
+   "restantes": 7,
+   "valor": 10.12
+  },
+  {
    "mod": "dupla",
    "nome": "Bolão Dupla Sena",
    "jogos": 10,
@@ -256,7 +274,16 @@
    "jogos": 4,
    "dezenas": "6+3",
    "cotas": 10,
-   "restantes": 9,
+   "restantes": 8,
+   "valor": 9.72
+  },
+  {
+   "mod": "quina",
+   "nome": "Bolão Quina",
+   "jogos": 2,
+   "dezenas": "6",
+   "cotas": 5,
+   "restantes": 1,
    "valor": 9.72
   },
   {
@@ -266,15 +293,6 @@
    "dezenas": "6",
    "cotas": 5,
    "restantes": 3,
-   "valor": 9.72
-  },
-  {
-   "mod": "quina",
-   "nome": "Bolão Quina",
-   "jogos": 2,
-   "dezenas": "6",
-   "cotas": 5,
-   "restantes": 4,
    "valor": 9.72
   },
   {
@@ -292,16 +310,7 @@
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 5,
-   "valor": 9.45
-  },
-  {
-   "mod": "lotofacil",
-   "nome": "Bolão Lotofácil",
-   "jogos": 10,
-   "dezenas": "15",
-   "cotas": 5,
-   "restantes": 4,
+   "restantes": 2,
    "valor": 9.45
   },
   {
@@ -328,7 +337,7 @@
    "jogos": 15,
    "dezenas": "10",
    "cotas": 8,
-   "restantes": 5,
+   "restantes": 4,
    "valor": 8.85
   },
   {
@@ -400,7 +409,7 @@
    "jogos": 9,
    "dezenas": "15",
    "cotas": 7,
-   "restantes": 5,
+   "restantes": 3,
    "valor": 6.07
   },
   {
@@ -427,7 +436,7 @@
    "jogos": 3,
    "dezenas": "8",
    "cotas": 11,
-   "restantes": 2,
+   "restantes": 1,
    "valor": 61.84
   },
   {
@@ -436,7 +445,7 @@
    "jogos": 10,
    "dezenas": "7",
    "cotas": 15,
-   "restantes": 14,
+   "restantes": 13,
    "valor": 37.8
   }
  ]
