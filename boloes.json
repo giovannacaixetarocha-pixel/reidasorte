@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T13:52:27-03:00",
+ "atualizado": "2026-12-29T15:52:05-03:00",
  "ordem": [
   "virada",
   "lotofacil",
@@ -130,7 +130,7 @@
    "jogos": 2,
    "dezenas": "7",
    "cotas": 9,
-   "restantes": 9,
+   "restantes": 8,
    "valor": 18.89
   },
   {
@@ -139,7 +139,7 @@
    "jogos": 1,
    "dezenas": "8",
    "cotas": 15,
-   "restantes": 11,
+   "restantes": 10,
    "valor": 15.12
   },
   {
@@ -148,7 +148,7 @@
    "jogos": 3,
    "dezenas": "7",
    "cotas": 14,
-   "restantes": 14,
+   "restantes": 10,
    "valor": 12.14
   },
   {
@@ -166,7 +166,7 @@
    "jogos": 10,
    "dezenas": "7",
    "cotas": 50,
-   "restantes": 32,
+   "restantes": 31,
    "valor": 11.34
   },
   {
@@ -175,7 +175,7 @@
    "jogos": 2,
    "dezenas": "8",
    "cotas": 5,
-   "restantes": 2,
+   "restantes": 1,
    "valor": 10.8
   },
   {
@@ -193,7 +193,7 @@
    "jogos": 10,
    "dezenas": "6",
    "cotas": 8,
-   "restantes": 5,
+   "restantes": 4,
    "valor": 10.12
   },
   {
@@ -220,7 +220,7 @@
    "jogos": 10,
    "dezenas": "6",
    "cotas": 8,
-   "restantes": 6,
+   "restantes": 4,
    "valor": 10.12
   },
   {
@@ -274,7 +274,7 @@
    "jogos": 2,
    "dezenas": "6",
    "cotas": 5,
-   "restantes": 5,
+   "restantes": 3,
    "valor": 9.72
   },
   {
@@ -283,7 +283,7 @@
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 2,
+   "restantes": 1,
    "valor": 9.45
   },
   {
@@ -301,7 +301,7 @@
    "jogos": 10,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 4,
+   "restantes": 3,
    "valor": 9.45
   },
   {
@@ -346,7 +346,7 @@
    "jogos": 5,
    "dezenas": "5",
    "cotas": 3,
-   "restantes": 2,
+   "restantes": 1,
    "valor": 6.75
   },
   {
@@ -382,7 +382,7 @@
    "jogos": 7,
    "dezenas": "15",
    "cotas": 5,
-   "restantes": 4,
+   "restantes": 2,
    "valor": 6.61
   },
   {
@@ -391,17 +391,8 @@
    "jogos": 9,
    "dezenas": "15",
    "cotas": 7,
-   "restantes": 4,
+   "restantes": 3,
    "valor": 6.07
-  },
-  {
-   "mod": "dds",
-   "nome": "Bolão Dia de Sorte",
-   "jogos": 5,
-   "dezenas": "7",
-   "cotas": 3,
-   "restantes": 1,
-   "valor": 5.61
   },
   {
    "mod": "dds",
