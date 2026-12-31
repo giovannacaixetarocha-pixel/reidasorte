@@ -63,6 +63,7 @@
   .wpp-only{margin-top:8px;font-size:12.5px;font-weight:700;color:#7ee2a8}
   .tagc{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(243,196,74,.18);color:var(--gold-2);border-radius:999px;padding:3px 9px}
   .aviso{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:var(--gold-2);color:#0d2350;font-size:14px;line-height:1.5}
+  .chips[hidden]{display:none}
   .empty{margin:30px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
   .empty a{color:var(--gold-2)}
   .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
@@ -89,7 +90,7 @@
   <div class="top">
     <a class="back" id="back" href="./">‹ Voltar</a>
     <div class="crown">👑</div>
-    <h1>Bolões do dia <span>Rei da Sorte</span></h1>
+    <h1><b id="titulo" style="font:inherit">Bolões do dia</b> <span>Rei da Sorte</span></h1>
     <p id="stamp">Carregando bolões…</p>
   </div>
   <div class="aviso" id="aviso" hidden></div>
@@ -112,7 +113,7 @@ const WA='553433334960';
 // oferece WhatsApp ou Loterias CAIXA (decisão dela em 21/12, ciente do risco na Meta).
 const ANUNCIO=new URLSearchParams(location.search).has('anuncio');
 if(ANUNCIO){
-  document.getElementById('how').innerHTML='<b>Como comprar:</b> escolha seu bolão, toque em <b>Quero</b> e escolha: <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h) ou <b>Loterias CAIXA</b> (online, 24 horas). Combos só pelo WhatsApp ou no balcão: Rua Quintiliano Jardim, 12, Centro, Uberaba.';
+  document.getElementById('how').innerHTML='<b>Como comprar:</b> escolha seu bolão, toque em <b>Quero</b> e escolha: <b>WhatsApp</b> (seg a sex 07h40–17h30, sáb 08h–14h) ou <b>Loterias CAIXA</b> (online, 24 horas). Balcão: Rua Quintiliano Jardim, 12, Centro, Uberaba.';
   document.getElementById('online').remove();
   document.getElementById('back').remove();
 }
@@ -122,6 +123,8 @@ const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const fmtData=iso=>{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})};
 const fmtHora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Combos desligados a pedido da Giovanna (31/12/2026). Para voltar com eles, troque para true.
+const COMBOS_ATIVOS=false;
 let DATA=null, filtro=(location.hash||'#todas').slice(1);
 // Dias com horário diferente. loja = hora em que a lotérica fecha (balcão e WhatsApp);
 // apostas = hora em que a CAIXA encerra as apostas dos sorteios desse dia (Mega da Virada não entra).
@@ -131,6 +134,9 @@ const DIAS_ESPECIAIS={'2026-12-24':{loja:'14:00',apostas:'16:00'},'2026-12-25':{
 const SEMANA=['07:40','17:30'], HORARIO={1:SEMANA,2:SEMANA,3:SEMANA,4:SEMANA,5:SEMANA,6:['08:00','14:00']};
 // Mega da Virada 3100: a CAIXA encerra as apostas às 22h de 31/12; cotas de bolão pelo Loterias CAIXA, até as 9h de 01/01.
 const VIRADA={apostas:new Date('2026-12-31T22:00:00-03:00').getTime(),online:new Date('2027-01-01T09:00:00-03:00').getTime()};
+// Só a Mega da Virada no cardápio (pedido da Giovanna, 31/12/2026), até as vendas dela acabarem;
+// depois disso as outras loterias voltam sozinhas.
+const soVirada=()=>Date.now()<VIRADA.online;
 const viradaSoOnline=()=>Date.now()>=VIRADA.apostas;
 const isoSP=d=>new Date(d).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
 const naHora=(dia,h)=>new Date(`${dia}T${h}:00-03:00`).getTime();
@@ -166,12 +172,12 @@ function renderAviso(mods){
   if(el.hidden) return;
   const temHoje=mods.some(m=>m!=='virada'&&isoSP(DATA.concursos[m].sorteio)===isoSP(Date.now()));
   el.innerHTML=(aberta?`<b>Hoje a lotérica atende até as ${hTxt(e.loja)}</b>, no balcão e no WhatsApp.`
-      :`<b>A lotérica está fechada agora.</b> Compre online pelo <b>Loterias CAIXA</b>, 24 horas. Balcão, WhatsApp e combos voltam ${proximaAbertura()}.`)
+      :`<b>A lotérica está fechada agora.</b> Compre online pelo <b>Loterias CAIXA</b>, 24 horas. ${COMBOS_ATIVOS?'Balcão, WhatsApp e combos':'Balcão e WhatsApp'} voltam ${proximaAbertura()}.`)
     +(!e.apostas?'':temHoje?` Para os sorteios de hoje, a CAIXA aceita apostas até as ${hTxt(e.apostas)}.`:' Os bolões dos sorteios de hoje já saíram do cardápio.');
 }
 function abertos(){
   const agora=Date.now();
-  return DATA.ordem.filter(m=>{const c=DATA.concursos[m];return c&&saiDoCatalogo(m)>agora&&DATA.boloes.some(b=>b.mod===m&&b.restantes>0)});
+  return DATA.ordem.filter(m=>{if(m!=='virada'&&soVirada())return false;const c=DATA.concursos[m];return c&&saiDoCatalogo(m)>agora&&DATA.boloes.some(b=>b.mod===m&&b.restantes>0)});
 }
 function quando(c){
   const s=new Date(c.sorteio), hoje=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
@@ -207,7 +213,7 @@ function diaDosSorteios(mods){
   return datas.length?diaSP(datas[0]):null;
 }
 function montaCombos(mods){
-  if(!lojaAberta()) return []; // combos não são vendidos no Loterias CAIXA
+  if(!COMBOS_ATIVOS||!lojaAberta()) return []; // combos não são vendidos no Loterias CAIXA
   if(viradaSoOnline()) mods=mods.filter(m=>m!=='virada');
   const dia=diaDosSorteios(mods), hojeSP=diaSP(new Date().toISOString());
   const doDia=dia?mods.filter(m=>m!=='virada'&&diaSP(DATA.concursos[m].sorteio)===dia):[];
@@ -246,6 +252,8 @@ function renderCombos(combos){
 function render(){
   const mods=abertos();
   renderAviso(mods);
+  document.getElementById('titulo').textContent=soVirada()?'Bolões da Mega da Virada':'Bolões do dia';
+  document.getElementById('chips').hidden=soVirada();
   const combos=montaCombos(mods);
   if(filtro!=='todas'&&!(filtro==='combo'&&combos.length)&&!mods.includes(filtro)) filtro='todas';
   document.getElementById('chips').innerHTML=['todas',...(combos.length?['combo']:[]),...mods].map(m=>{
@@ -260,7 +268,7 @@ function render(){
       const k=[b.jogos,b.dezenas,b.valor].join('|');
       const g=grupos[k]||(grupos[k]={...b,restantes:0,valores:new Set(),combo:null});
       g.restantes+=b.restantes; g.valores.add(b.valor); g.valor=Math.min(g.valor,b.valor);
-      if(/^combo/i.test(b.nome)) g.combo=g.combo||b.nome;});
+      if(COMBOS_ATIVOS&&/^combo/i.test(b.nome)) g.combo=g.combo||b.nome;});
     const dzN=d=>String(d).split('+').map(Number);
     const ord=Object.values(grupos).sort((a,b)=>{const x=dzN(a.dezenas),y=dzN(b.dezenas);return (x[0]-y[0])||((x[1]||0)-(y[1]||0))||(a.jogos-b.jogos)||(a.valor-b.valor)});
     let dzAnt=null;

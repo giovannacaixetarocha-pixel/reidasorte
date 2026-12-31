@@ -165,7 +165,7 @@
   <section class="links">
     <a class="btn featured" href="boloes-do-dia.html">
       <span class="ic cat">🍀</span>
-      <span class="tx"><b>Bolões do dia</b><small>Veja todos os bolões disponíveis hoje</small></span><span class="arrow">›</span>
+      <span class="tx"><b id="bl-t">Bolões do dia</b><small id="bl-s">Veja todos os bolões disponíveis hoje</small></span><span class="arrow">›</span>
     </a>
     <a class="btn" href="https://chat.whatsapp.com/L9vIgsoKQE9JGijPcrgo80" target="_blank" rel="noopener">
       <span class="ic wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a5 5 0 0 1 3.5 4.6v1"/></svg></span>
@@ -226,6 +226,12 @@
   // Natal: 24/12 até as 14h, 25/12 fechado
   const natal = {'2026-12-24':'Hoje, 24/12, atendimento até as 14h', '2026-12-25':'Hoje, 25/12, fechado. Compre no Loterias CAIXA'}[new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})];
   if (natal) document.getElementById('wa-horario').textContent = natal;
+
+  // Só Mega da Virada (pedido da Giovanna, 31/12/2026): volta ao texto normal às 9h de 01/01, com o fim das vendas
+  if (Date.now() < new Date('2027-01-01T09:00:00-03:00').getTime()) {
+    document.getElementById('bl-t').textContent = 'Bolões da Mega da Virada';
+    document.getElementById('bl-s').textContent = 'Compre online até as 9h de 01/01';
+  }
 
   document.getElementById('share').addEventListener('click', async () => {
     const data = {title:'Lotérica Rei da Sorte', text:'Bolões e apostas na Lotérica Rei da Sorte, Uberaba-MG', url:location.href};
