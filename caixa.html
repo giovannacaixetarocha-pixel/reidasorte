@@ -4,49 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Abrindo o Loterias CAIXA…</title>
+<title>Rei da Sorte no Loterias CAIXA</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;background:#0d2350;color:#fff;text-align:center;padding:24px;box-sizing:border-box}
-  .box{max-width:360px}
-  h1{font-size:20px;margin:12px 0 6px}
-  p{color:#b9c7d9;font-size:14.5px;line-height:1.5}
-  a{display:block;margin-top:16px;background:#005ca9;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px}
-  a.sec{background:transparent;border:1px solid rgba(255,255,255,.3);font-weight:600}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d2350;color:#fff;padding:20px 18px 32px}
+  .box{max-width:400px;margin:0 auto}
+  h1{font-size:21px;line-height:1.25;margin:4px 0 14px;text-align:center}
+  #card{background:#fff;color:#0d2350;border-radius:14px;padding:12px 14px;border:3px solid #e0a020;text-align:center;margin-bottom:14px}
+  #card small{display:block;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#7a5a10}
+  #cm{font-size:19px;font-weight:900;margin-top:4px}
+  #cj{font-size:15px;font-weight:600;margin-top:2px}
+  #cv{font-size:21px;font-weight:900;margin-top:4px;color:#8f6000}
+  ol{list-style:none;counter-reset:p;margin:0;padding:0}
+  li{counter-increment:p;position:relative;padding:11px 0 11px 42px;font-size:16px;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.14)}
+  li:last-child{border-bottom:0}
+  li::before{content:counter(p);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#f3c44a;color:#0d2350;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+  li b{color:#ffd873}
+  button{display:block;margin-top:8px;font:inherit;font-size:15px;font-weight:700;color:#0d2350;background:#f3c44a;border:0;border-radius:10px;padding:11px 14px;cursor:pointer}
+  .nota{background:rgba(255,255,255,.09);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;margin:12px 0 0}
+  a{display:block;margin-top:14px;background:#0072ce;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px;border-radius:14px;text-align:center}
+  a.sec{background:transparent;border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:15px;padding:13px}
 </style>
 </head>
 <body>
 <div class="box">
-  <div style="font-size:36px">👑</div>
-  <h1>Abrindo os bolões da Rei da Sorte no Loterias CAIXA…</h1>
-  <p id="dica"></p>
-  <div id="card" style="display:none;margin:14px 0;background:#fff;color:#0d2350;border-radius:14px;padding:14px;border:3px solid #e0a020">
-    <div style="font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#7a5a10">Procure este bolão na CAIXA</div>
-    <div id="cm" style="font-size:19px;font-weight:900;margin-top:4px"></div>
-    <div id="cj" style="font-size:15px;font-weight:600;margin-top:2px"></div>
-    <div id="cv" style="font-size:24px;font-weight:900;margin-top:6px;color:#b07800"></div>
+  <h1>👑 Como achar a Rei da Sorte no Loterias CAIXA</h1>
+  <div id="card" hidden>
+    <small>Seu bolão</small>
+    <div id="cm"></div><div id="cj"></div><div id="cv"></div>
   </div>
-  <a id="go" href="#">Abrir o Loterias CAIXA</a>
-  <p id="cnt" style="margin-top:10px;font-size:13px">Abre sozinho em <span id="n">8</span>…</p>
+  <ol>
+    <li>Entre em <b>Bolão CAIXA</b> e toque em <b>Compre seu bolão</b>.</li>
+    <li>No campo <b>Lotéricas</b>, digite <b>rei da sorte</b>.<button type="button" id="copiar">Copiar “rei da sorte”</button></li>
+    <li>Escolha <b>2831 - REI DA SORTE LTDA</b> e toque em <b>Aplicar</b>.</li>
+    <li id="p4">Escolha seu bolão e adicione a cota.</li>
+  </ol>
+  <a id="go" href="https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa">Abrir o Loterias CAIXA</a>
+  <p class="nota"><b>Apareceu fila de espera?</b> É só aguardar, sem fechar a página. Ela anda sozinha.</p>
+  <p class="nota"><b>Já favoritou a Rei da Sorte?</b> Abra <b>Minhas lotéricas favoritas</b> e toque em <b>Ver Bolões</b>.</p>
   <a class="sec" href="boloes-do-dia.html">‹ Voltar aos bolões</a>
 </div>
 <script>
-  // Vitrine da Rei no Loterias CAIXA (no celular costuma abrir o app da CAIXA).
-  const URL_CAIXA = 'https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/2831';
-  const q = new URLSearchParams(location.search);
+  // Em 31/12/2026 o link direto da lotérica (#/bolao-caixa/2831) passou a mostrar "Nenhum bolão
+  // disponível" mesmo com bolões à venda. Por isso o cliente vai à página geral e segue os passos.
+  const q = new URLSearchParams(location.search), el = id => document.getElementById(id);
   if (q.get('m')) {
-    document.querySelector('h1').textContent = 'Anote o seu bolão';
-    document.getElementById('dica').textContent = 'Na CAIXA (app ou site), escolha a modalidade e adicione a cota com estes dados:';
-    document.getElementById('card').style.display = 'block';
-    document.getElementById('cm').textContent = q.get('m');
-    document.getElementById('cj').textContent = q.get('j') || '';
-    document.getElementById('cv').textContent = q.get('v') ? 'Cota de ' + q.get('v') : '';
-  } else {
-    if (q.get('d')) document.getElementById('dica').textContent = q.get('d');
+    el('card').hidden = false;
+    el('cm').textContent = q.get('m');
+    el('cj').textContent = q.get('j') || '';
+    el('cv').textContent = q.get('v') ? 'Cota de ' + q.get('v') : '';
+    el('p4').textContent = 'Procure o bolão do quadro acima e adicione a cota.';
   }
-  document.getElementById('go').href = URL_CAIXA;
-  let n = q.get('m') ? 8 : 1;
-  document.getElementById('n').textContent = n;
-  const tick = setInterval(() => { n--; document.getElementById('n').textContent = Math.max(n,0); if (n <= 0) { clearInterval(tick); location.replace(URL_CAIXA); } }, 1000);
+  el('copiar').onclick = async () => {
+    try { await navigator.clipboard.writeText('rei da sorte'); el('copiar').textContent = 'Copiado ✓'; }
+    catch { el('copiar').textContent = 'Digite: rei da sorte'; }
+  };
 </script>
 </body>
 </html>
